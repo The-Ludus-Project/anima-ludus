@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "sound/octopus-footstep",
+  "bus": "effects",
+  "group": "default",
+  "priority": 6,
+  "gain": 1.0,
+  "rate": 1,
+  "spatial": {"mode": "point", "min_distance": 3, "max_distance": 50},
+  "loop": {"enabled": false, "begin_frame": 0, "end_frame": 0},
+  "policy": {"cooldown_ms": 0, "suppress_while_active": false},
+  "variations": ["source/octopus-foot/step-01", "source/octopus-foot/step-02", "source/octopus-foot/step-03", "source/octopus-foot/step-04", "source/octopus-foot/step-05", "source/octopus-foot/step-06", "source/octopus-foot/step-07", "source/octopus-foot/step-08", "source/octopus-foot/step-09", "source/octopus-foot/step-10", "source/octopus-foot/step-11", "source/octopus-foot/step-12"]
+}

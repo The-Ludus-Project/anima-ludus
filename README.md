@@ -1,6 +1,6 @@
 # ANIMA on Ludus
 
-The macOS walkthrough links the opening room and Level 2's service corridor. It uses Ludus input, camera, traversal, and raster rendering. Five static props, three surface textures and the industrial ambience come from the supplied ANIMA project. The two layouts and their lights are authored as Ludus Worlds.
+The macOS walkthrough links the opening room and Level 2's service corridor. It uses Ludus input, camera, traversal, and raster rendering. The two layouts and their lights are authored as Ludus Worlds. The project also contains the source game's full audio library, Backrooms materials and original cat rig for the rest of the port.
 
 ## Prepare and play
 
@@ -28,7 +28,7 @@ Run `./Play\ ANIMA.command --verify-route` to replay the round trip and check do
 
 Run `./Play\ ANIMA.command --verify-flashlight` to check pickup range, held input, on/off lighting in the Raster frame, and retained state through the round trip.
 
-The cooker rebuilds the local catalog and object cache after a fresh checkout or when source assets change. Source geometry and World placements are versioned. The cooked cache and local SDK paths are generated locally.
+The cooker rebuilds the local scene catalog and object cache after a fresh checkout or when source assets change. Open **Content** and search for **Backrooms** to find the cooked material swatches. In the same workspace, filter by **Audio** to find sources and open Sound or Music cues for auditioning. Source geometry, authored audio cues and World placements are versioned. The cooked scene cache and local SDK paths are generated locally.
 
 ## Port scope
 
@@ -55,3 +55,15 @@ The cat, later levels and PS1 presentation belong to subsequent slices. Follow [
 `content/audio/ambience-industrial.flac` is the supplied `ambience_industrial.ogg` decoded to stereo 16-bit PCM at 48 kHz and stored as FLAC. It retains all 19,801,728 source frames and the whole-file loop. The AudioContent definition sets the original −8 dB level. The session fades to it from −60 dB over 1.5 seconds after the first playable frame.
 
 `content/audio/door-open.wav` is the supplied `door_open.ogg` decoded to mono 16-bit PCM at 48 kHz. Ludus AudioContent loads it as a positional one-shot beside the door, with 4 and 30 metre distance limits.
+
+### Remaining audio library
+
+The other 34 source clips live under `content/audio` and are registered in `content/catalog.json`. The WAV files retain their original bytes. The Vorbis files are stored as 24-bit FLAC at their decoded sample rate and channel count. The converter reduced the peak of **Cat purr** and **Water dive** before encoding to avoid clipping. The purr cue restores that level through its gain setting. Water dive plays at the reduced level.
+
+`content/cues` defines 20 reusable Sound and Music cues. The six streaming beds retain their whole-file loops in source frames. The cat paw cue groups four variations, and the positional octopus footstep cue groups twelve. Cue gain follows the available source gain up to unity. The source's +2 dB boosts on the underwater bed, cage impact, earth rumble and octopus footsteps use unity. Gameplay will control when these cues start and stop, including fades and variable pitch. The walkthrough currently plays the opening ambience and door cue.
+
+### Backrooms materials and cat model
+
+`assets/source/backrooms/backrooms-materials.obj` registers four reusable materials through Scene Cook. The carpet, wallpaper and ceiling use the original PNGs. The UVs on the swatches retain the original 2 m carpet and wallpaper repeats and approximately 1.2 m ceiling repeats. The light panel uses a warm emissive material. These swatches are separate from the Level 4 layout.
+
+`assets/source/characters/cat.glb` is the original textured, rigged model with all five animation clips. It is staged for [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390) and [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181). The playable Worlds still need the character and sound bindings, the remaining level layouts and the PS1 shaders.

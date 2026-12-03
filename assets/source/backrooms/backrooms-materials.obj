@@ -1,0 +1,35 @@
+# Level 4 material swatches. This is a preview scene for the reusable materials.
+# The carpet and wallpaper tile every 2 m. The ceiling tiles every 1.2 m.
+# OBJ V is inverted by Scene Cook when it converts to top-down texture UVs.
+mtllib backrooms-materials.mtl
+o Backrooms Material Swatches
+v 0 0 0
+v 0 0 2
+v 2 0 2
+v 2 0 0
+v 2 2 0
+v 0 2 0
+v 0 2 1.2
+v 1.2 2 1.2
+v 1.2 2 0
+v 1.4 1.98 0.2
+v 1.8 1.98 0.2
+v 1.8 1.98 0.8
+v 1.4 1.98 0.8
+vt 0 1
+vt 0 0
+vt 1 0
+vt 1 1
+vt 1 2
+vt 0 2
+vn 0 1 0
+vn 0 0 1
+vn 0 -1 0
+usemtl Backrooms Carpet
+f 1/1/1 2/2/1 3/3/1 4/4/1
+usemtl Backrooms Wallpaper
+f 1/1/2 4/4/2 5/5/2 6/6/2
+usemtl Backrooms Ceiling
+f 6/1/3 9/4/3 8/3/3 7/2/3
+usemtl Backrooms Light Panel
+f 10/1/3 11/4/3 12/3/3 13/2/3

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "music/octopus-chase",
+  "source": "source/octopus-chase",
+  "bus": "ambience",
+  "priority": 6,
+  "gain": 0.50118723,
+  "loop": {"enabled": true, "begin_frame": 0, "end_frame": 132300}
+}

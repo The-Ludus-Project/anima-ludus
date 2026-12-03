@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "music/backrooms-hum",
+  "source": "source/backrooms-hum",
+  "bus": "ambience",
+  "priority": 6,
+  "gain": 0.35481339,
+  "loop": {"enabled": true, "begin_frame": 0, "end_frame": 44100}
+}

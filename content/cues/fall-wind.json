@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "music/fall-wind",
+  "source": "source/fall-wind",
+  "bus": "effects",
+  "priority": 6,
+  "gain": 1.0,
+  "loop": {"enabled": true, "begin_frame": 0, "end_frame": 352800}
+}

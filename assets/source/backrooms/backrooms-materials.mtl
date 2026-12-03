@@ -1,0 +1,23 @@
+newmtl Backrooms Carpet
+Kd 1 1 1
+Pr 1
+Pm 0
+map_Kd carpet.png
+
+newmtl Backrooms Wallpaper
+Kd 1 1 1
+Pr 1
+Pm 0
+map_Kd wallpaper.png
+
+newmtl Backrooms Ceiling
+Kd 1 1 1
+Pr 1
+Pm 0
+map_Kd ceiling.png
+
+newmtl Backrooms Light Panel
+Kd 1 0.98 0.9
+Pr 1
+Pm 0
+Ke 2.5 2.425 2.05

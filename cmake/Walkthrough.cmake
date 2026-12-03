@@ -40,7 +40,6 @@ target_link_libraries(anima-walkthrough PRIVATE anima_audio Ludus::GameplayTrave
 ludus_apply_app_policy(anima-walkthrough)
 
 set(LUDUS_SLANG_COMPILER "${ANIMA_LUDUS_TOOLS}/out/shader-tools/slang/bin/slangc" CACHE FILEPATH "Host Slang compiler")
-set(LUDUS_SPIRV_CROSS "${ANIMA_LUDUS_TOOLS}/out/shader-tools/spirv-cross/bin/spirv-cross" CACHE FILEPATH "Host SPIRV-Cross")
 ludus_compile_renderer_shaders(TARGET anima-walkthrough SHADERS renderer_flat renderer_composite renderer_overlay)
 cmake_path(GET Ludus_SDK_MANIFEST PARENT_PATH anima_sdk_content)
 ludus_compile_render_graph(TARGET anima-walkthrough NAME player_raster

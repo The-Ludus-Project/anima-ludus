@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "music/level05-underwater",
+  "source": "source/level05-underwater",
+  "bus": "ambience",
+  "priority": 6,
+  "gain": 1.0,
+  "loop": {"enabled": true, "begin_frame": 0, "end_frame": 330750}
+}
