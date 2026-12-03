@@ -48,7 +48,7 @@ The cat, later levels and PS1 presentation belong to subsequent slices. Follow [
 
 ## Source assets
 
-`assets/source/opening/props` contains the cage, chair, drawer, filing cabinet and shaded table GLBs from `ANIMA_project_2026-12-01`. `assets/source/opening/room` pairs the newly authored room mesh with the supplied floor, wall and ceiling images. Keep these assets within the private project.
+`assets/source/opening/props` contains the cage, chair, drawer, filing cabinet and table GLBs from `ANIMA_project_2026-12-01`. The table uses the original prop's diffuse texture as its base colour, with zero metallic and full roughness. `assets/source/opening/room` pairs the newly authored room mesh with the supplied floor, wall and ceiling images. Keep these assets within the private project.
 
 `assets/source/opening/props/flashlight.obj` is a low-poly pickup based on the source flashlight's cylinder and lens. Its material and mesh are cooked through Ludus Scene Cook.
 
