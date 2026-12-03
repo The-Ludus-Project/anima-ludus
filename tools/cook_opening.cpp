@@ -22,15 +22,16 @@ struct Source final
 
 // These import IDs belong to the source assets. Keep them stable so that a
 // fresh cook resolves the mesh and material IDs in the authored World.
-constexpr Source OPENING_SOURCES[] = {
-    {"room", "room.obj", "70aaf634-1e06-435c-9534-1572a8924339"},
-    {"props", "table.glb", "372af39d-c929-420c-8f93-07a089f1f74f"},
-    {"props", "filing-cabinet.glb", "5b13fa71-ace1-406b-8e57-c55c58d18f84"},
-    {"props", "cage.glb", "854ffbf6-ec6a-4223-8945-9f9825877dfd"},
-    {"props", "chair.glb", "8e945f48-7971-4f49-b86b-618e8f511a6b"},
-    {"props", "drawer.glb", "013a7eca-7e1d-4950-8169-702cf81a63f3"},
-    {"props", "flashlight.obj", "1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"},
-    {"room", "level-02.obj", "c924825e-56f6-467b-b776-a46cd738e141"},
+constexpr Source SOURCES[] = {
+    {"opening/room", "room.obj", "70aaf634-1e06-435c-9534-1572a8924339"},
+    {"opening/props", "table.glb", "372af39d-c929-420c-8f93-07a089f1f74f"},
+    {"opening/props", "filing-cabinet.glb", "5b13fa71-ace1-406b-8e57-c55c58d18f84"},
+    {"opening/props", "cage.glb", "854ffbf6-ec6a-4223-8945-9f9825877dfd"},
+    {"opening/props", "chair.glb", "8e945f48-7971-4f49-b86b-618e8f511a6b"},
+    {"opening/props", "drawer.glb", "013a7eca-7e1d-4950-8169-702cf81a63f3"},
+    {"opening/props", "flashlight.obj", "1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"},
+    {"opening/room", "level-02.obj", "c924825e-56f6-467b-b776-a46cd738e141"},
+    {"backrooms", "backrooms-materials.obj", "69df6e23-699d-400c-b1bc-43f687903f21"},
 };
 
 struct ImportIdentities final
@@ -84,13 +85,13 @@ int main(int argumentCount, char** arguments)
     const scene::AssetOptions levelOptions{.EntropyOrNull = &system};
     scene::AssetError error;
     foundation::Array<foundation::uint8> level;
-    if (scene::CreateLevel("Opening Room", levelOptions, level, error) == false)
+    if (scene::CreateLevel("ANIMA Resource Imports", levelOptions, level, error) == false)
     {
         ReportFailure("Create import level", error.Message.View());
         return 1;
     }
 
-    for (const Source& source : OPENING_SOURCES)
+    for (const Source& source : SOURCES)
     {
         ImportIdentities context{.System = system};
         if (identity::TryParseUuid(source.ImportId.data(),
@@ -103,7 +104,7 @@ int main(int argumentCount, char** arguments)
         }
         const scene::UuidSource identities{.Generate = GenerateImportUuid, .ContextOrNull = &context};
         const scene::AssetOptions options{.UuidsOrNull = &identities, .SourceEntry = source.Entry};
-        const std::string_view directoryParts[] = {root, "/assets/source/opening/", source.Directory};
+        const std::string_view directoryParts[] = {root, "/assets/source/", source.Directory};
         foundation::String directory;
         if (directory.TryAppendMany(directoryParts) != foundation::StringStatus::Ok)
         {
