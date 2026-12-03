@@ -34,6 +34,10 @@ add_executable(anima-cook-opening tools/cook_opening.cpp)
 target_link_libraries(anima-cook-opening PRIVATE Ludus::SceneCook Ludus::PlatformEntropy)
 ludus_apply_app_policy(anima-cook-opening)
 
+if(APPLE)
+    include(cmake/Walkthrough.cmake)
+endif()
+
 # Visual Studio starts and debugs this target (F5) in the project directory.
 # VS Code's tracked launch.json debugs the CMake Tools launch target there too.
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT ANIMA)

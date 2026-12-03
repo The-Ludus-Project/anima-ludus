@@ -371,17 +371,17 @@
           "rx": 0,
           "ry": 0,
           "rz": 0,
-          "sx": 1.2,
-          "sy": 2.2,
-          "sz": 0.16
+          "sx": 1.18,
+          "sy": 2.18,
+          "sz": 0.08
         },
         "renderable": {
           "mesh": "mesh.cube",
           "texture": "",
           "visible": true,
-          "r": 0.28,
-          "g": 0.19,
-          "b": 0.14
+          "r": 0.22,
+          "g": 0.24,
+          "b": 0.26
         },
         "staticCollider": {}
       }
@@ -422,6 +422,51 @@
           "z": 1.908,
           "rx": 0,
           "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 2.6
+        }
+      }
+    },
+    {
+      "id": "north-exit-handle",
+      "name": "North exit handle",
+      "components": {
+        "transform": {
+          "x": 2.95,
+          "y": 1,
+          "z": -4.92,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 0.06,
+          "sy": 0.06,
+          "sz": 0.12
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.6,
+          "g": 0.55,
+          "b": 0.35
+        }
+      }
+    },
+    {
+      "id": "from-level-02",
+      "name": "From Level 2",
+      "components": {
+        "transform": {
+          "x": 2.5,
+          "y": 1.6,
+          "z": -3.2,
+          "rx": 0,
+          "ry": 180,
           "rz": 0,
           "sx": 1,
           "sy": 1,

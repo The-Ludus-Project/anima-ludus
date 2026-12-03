@@ -1,6 +1,6 @@
 # ANIMA on Ludus
 
-The port is a macOS raster walkthrough of the opening room and its side room. It uses Ludus collision, a saved spawn, the built-in first-person player and a looping stereo ambience stream. Five static props, three surface textures and the industrial ambience come from the supplied ANIMA project. The room mesh and lighting were authored in Ludus from the opening layout. The side doorway is open and the north exit is solid for this walkthrough.
+The macOS walkthrough links the opening room and Level 2's service corridor. It uses Ludus input, camera, traversal, and raster rendering. Five static props, three surface textures and the industrial ambience come from the supplied ANIMA project. The two layouts and their lights are authored as Ludus Worlds.
 
 ## Prepare and play
 
@@ -13,19 +13,20 @@ PYTHONPATH="$LUDUS_TOOLS/scripts/python" "$LUDUS_TOOLS/out/host-tools/venv/bin/p
 ./out/build/macos-clang-development/anima-cook-opening "$PWD"
 editor="$LUDUS_TOOLS/out/build/macos-clang-development/apps/editor/ludus_editor.app/Contents/MacOS/ludus_editor"
 "$editor" --prepare-world "$PWD" authoring/opening.world.json raster "$PWD/out/opening.luplay"
+"$editor" --prepare-world "$PWD" authoring/level-02.world.json raster "$PWD/out/level-02.luplay"
 ```
 
-Double-click **Play ANIMA.command** in Finder. From a terminal, run `./Play\ ANIMA.command`. If the project is outside Ludus's `out/projects/` directory, export `LUDUS_TOOLS` before launching from the terminal. Use **WASD** to move, **Space** to jump, **Enter** to capture the mouse, and **Escape** to release it. Closing the player window stops the ambience.
+Double-click **Play ANIMA.command** in Finder, or run `./Play\ ANIMA.command` in a terminal. Use **WASD** to move, **Space** to jump, **Enter** to capture the mouse, and **Escape** to release it. Walk up to the grey door on the north wall and press **E** when the window title shows **Enter Level 2**. The door behind the arrival spawn returns to the opening room. The same ambience session runs through both rooms and closes when you exit the window.
 
-Open `ludus.project.json` in the native Editor to edit the World or run the visual walkthrough from **Play**. The ambience currently runs through the ANIMA launcher. After editing the World, prepare the snapshot again to play the updated version with sound.
+Open `ludus.project.json` in the native Editor to edit either World. Editor **Play** tests the selected starting World. Use the ANIMA launcher for doors and audio. Prepare the affected snapshot again after editing.
 
-The engine backlog tracks [ambience in World Play](https://github.com/The-Ludus-Project/Ludus/issues/2817) and [Ogg Vorbis authoring import](https://github.com/The-Ludus-Project/Ludus/issues/2818).
+The game reuses the snapshot decoder, scene adapter and raster presenter from the matching Ludus SDK revision. The build extracts those helpers into the local build directory from the Ludus Git checkout. The engine backlog tracks [SDK doorway transitions](https://github.com/The-Ludus-Project/Ludus/issues/2826), [ambience in World Play](https://github.com/The-Ludus-Project/Ludus/issues/2817), and [Ogg Vorbis authoring import](https://github.com/The-Ludus-Project/Ludus/issues/2818).
 
 The cooker rebuilds the local catalog and object cache after a fresh checkout or when source assets change. Source geometry and World placements are versioned. The cooked cache and local SDK paths are generated locally.
 
 ## Port scope
 
-The first-person controls and standard raster materials are walkthrough stand-ins. The cat, intro sequence, later levels and PS1 presentation belong to subsequent slices. Follow [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390), [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181), [ledge jumping](https://github.com/The-Ludus-Project/Ludus/issues/2787), and [pixel presentation](https://github.com/The-Ludus-Project/Ludus/issues/2788) in the engine backlog.
+The doors switch Worlds directly. Door animation and sound, the flashlight pickup, the cat, later levels and PS1 presentation belong to subsequent slices. Follow [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390), [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181), [ledge jumping](https://github.com/The-Ludus-Project/Ludus/issues/2787), and [pixel presentation](https://github.com/The-Ludus-Project/Ludus/issues/2788) in the engine backlog.
 
 ## Source assets
 

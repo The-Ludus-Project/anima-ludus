@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "schema": "ludus.world.default.v1",
+  "entities": [
+    {
+      "id": "39b2a44c-2ef0-4bcc-afa9-d29c4f88312e",
+      "name": "Corridor walls",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/c06173e4-b541-519c-9fcf-bcc8cf12ddd5",
+        "mesh": "mesh/8f8f8aa2-b57a-5737-93fa-60c36dd0f856",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "1e819cd6-532d-41ea-969b-13c7c00d6ed2",
+      "name": "Corridor floor",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/e6696b04-94a6-557f-9556-c492d64acbf4",
+        "mesh": "mesh/2aa6dd64-2907-5ff6-b9ec-aaf8a6e0e793",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "a22df80b-c9ea-468c-aa6d-46e8eaddfd56",
+      "name": "Corridor ceiling",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/9d4979ce-df41-5e74-9d0b-b4bef8fd7469",
+        "mesh": "mesh/b88f863e-06b9-5f32-8d23-73715245460e",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "south-return",
+      "name": "Door to the opening room",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 1.1,
+          "z": 0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1.18,
+          "sy": 2.18,
+          "sz": 0.08
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.22,
+          "g": 0.24,
+          "b": 0.26
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "south-return-handle",
+      "name": "Return door handle",
+      "components": {
+        "transform": {
+          "x": -0.45,
+          "y": 1,
+          "z": -0.08,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 0.06,
+          "sy": 0.06,
+          "sz": 0.12
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.6,
+          "g": 0.55,
+          "b": 0.35
+        }
+      }
+    },
+    {
+      "id": "north-exit",
+      "name": "North exit door",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 1.1,
+          "z": -16,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1.18,
+          "sy": 2.18,
+          "sz": 0.08
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.22,
+          "g": 0.24,
+          "b": 0.26
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "first-pillar",
+      "name": "East pillar",
+      "components": {
+        "transform": {
+          "x": 1.25,
+          "y": 1.4,
+          "z": -5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 0.5,
+          "sy": 2.8,
+          "sz": 0.5
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.28,
+          "g": 0.27,
+          "b": 0.28
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "second-pillar",
+      "name": "West pillar",
+      "components": {
+        "transform": {
+          "x": -1.25,
+          "y": 1.4,
+          "z": -9.5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 0.5,
+          "sy": 2.8,
+          "sz": 0.5
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.28,
+          "g": 0.27,
+          "b": 0.28
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "crate",
+      "name": "Corridor crate",
+      "components": {
+        "transform": {
+          "x": -1,
+          "y": 0.35,
+          "z": -6.5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 0.7,
+          "sy": 0.7,
+          "sz": 0.7
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.28,
+          "g": 0.21,
+          "b": 0.16
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "near-light",
+      "name": "Near ceiling light",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 2.5,
+          "z": -3.5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1,
+          "g": 0.85,
+          "b": 0.6,
+          "intensity": 13,
+          "range": 6,
+          "innerAngle": 25,
+          "outerAngle": 30
+        }
+      }
+    },
+    {
+      "id": "far-light",
+      "name": "Far ceiling light",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 2.4,
+          "z": -13.5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1,
+          "g": 0.15,
+          "b": 0.1,
+          "intensity": 25,
+          "range": 6,
+          "innerAngle": 25,
+          "outerAngle": 30
+        }
+      }
+    },
+    {
+      "id": "from-level-01",
+      "name": "From Level 1",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 1.6,
+          "z": -1.9,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 2.6
+        }
+      }
+    }
+  ],
+  "scene": {
+    "version": 1,
+    "id": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
+    "name": "Level 2 — Service Corridor",
+    "profile": "resident-reference-v1",
+    "camera": {
+      "eye": [
+        0,
+        1.6,
+        -1.9
+      ],
+      "target": [
+        0,
+        1.45,
+        -7
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 1.13446
+    },
+    "imports": [
+      "scene/c924825e-56f6-467b-b776-a46cd738e141"
+    ]
+  }
+}

@@ -18,7 +18,13 @@
       "FoundationThreading",
       "FoundationTime",
       "SceneCook",
-      "PlatformEntropy"
+      "PlatformEntropy",
+      "GameplayCamera",
+      "GameplayTraversal",
+      "GraphicsRenderer",
+      "Input",
+      "Platform",
+      "Resources"
     ],
     "features": []
   },
