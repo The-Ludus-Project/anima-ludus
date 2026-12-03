@@ -32,6 +32,16 @@ The cooker rebuilds the local catalog and object cache after a fresh checkout or
 
 ## Port scope
 
+Use Ludus features that other projects can use. For each ported mechanic, show how a designer can set it up and tune it through World properties, a reusable component, or the Scripts workspace. Verify the authored behavior in Editor Play and a clean exported build. Native code can provide the reusable operations behind that workflow.
+
+When a port needs a missing editor control, binding, or runtime operation, link an existing Ludus backlog item or file one with an acceptance check. A project-specific launcher workaround can keep ANIMA playable while that workflow is pending.
+
+### Authoring backlog
+
+- Door motion, positional creak, screen fade, and World handoff, including the cue, emitter location, timing, and destination spawn. [Door authoring #2834](https://github.com/The-Ludus-Project/Ludus/issues/2834)
+- Flashlight pickup and toggle, including editable attachment, beam intensity, range, and cone angles. [Flashlight authoring #2835](https://github.com/The-Ludus-Project/Ludus/issues/2835)
+- Ambience cue, gain, fade-in, and session playback across World transitions. [Authored ambience #2817](https://github.com/The-Ludus-Project/Ludus/issues/2817) · [Continuous ambience #2836](https://github.com/The-Ludus-Project/Ludus/issues/2836)
+
 The flashlight uses two warm Ludus spotlights for the beam and hotspot. The current Raster player draws direct light from both. Moving spotlight shadows and authored pickups in shared Play are tracked in [Ludus #2831](https://github.com/The-Ludus-Project/Ludus/issues/2831) and [Ludus #2830](https://github.com/The-Ludus-Project/Ludus/issues/2830).
 
 The cat, later levels and PS1 presentation belong to subsequent slices. Follow [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390), [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181), [ledge jumping](https://github.com/The-Ludus-Project/Ludus/issues/2787), and [pixel presentation](https://github.com/The-Ludus-Project/Ludus/issues/2788) in the engine backlog.
