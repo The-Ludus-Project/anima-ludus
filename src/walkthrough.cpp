@@ -1,11 +1,14 @@
 #include "door_prompt.hpp"
 #include "player_device.h"
-#include "player_renderer.h"
+#include "player_scene.h"
 #include "player_view.h"
+#include "walkthrough_audio.hpp"
+#include "walkthrough_presenter.hpp"
 
 #include <ludus/content/content.h>
 #include <ludus/foundation/math/projection.hpp>
 #include <ludus/foundation/math/scalar.hpp>
+#include <ludus/foundation/strings/string.hpp>
 #include <ludus/foundation/threading/thread.hpp>
 #include <ludus/foundation/time/time.hpp>
 #include <ludus/gameplay/camera/control.hpp>
@@ -32,6 +35,7 @@ using ludus::gameplay::traversal::WalkingController;
 enum class Check : uint8
 {
     None,
+    Startup,
     Route,
     RejectedDestination,
 };
@@ -42,14 +46,21 @@ struct Room final
     const char* Prompt;
     std::string_view SnapshotPath;
     std::string_view DoorEntity;
+    std::string_view HandleEntity;
     float64 DoorSide;
 };
 
-constexpr Room OPENING{"ANIMA — Opening Room", "ANIMA — [E] Enter Level 2", "out/opening.luplay", "north-exit", 1};
+constexpr Room OPENING{"ANIMA — Opening Room",
+                       "ANIMA — [E] Enter Level 2",
+                       "out/opening.luplay",
+                       "north-exit",
+                       "north-exit-handle",
+                       1};
 constexpr Room CORRIDOR{"ANIMA — Level 2",
                         "ANIMA — [E] Return to Opening Room",
                         "out/level-02.luplay",
                         "south-return",
+                        "south-return-handle",
                         -1};
 constexpr std::string_view START_SPAWN = "opening-spawn";
 constexpr std::string_view CORRIDOR_SPAWN = "from-level-01";
@@ -60,9 +71,21 @@ constexpr float64 DOOR_REACH_METRES = 1.6;
 constexpr float64 DOOR_HALF_HEIGHT_METRES = 1.1;
 constexpr uint32 WINDOW_WIDTH = 640;
 constexpr uint32 WINDOW_HEIGHT = 480;
-constexpr uint64 VERIFY_FRAME_LIMIT = 500;
+constexpr uint64 VERIFY_FRAME_LIMIT = 900;
+constexpr float64 DOOR_SWING_SECONDS = 1;
+constexpr float64 FADE_DELAY_SECONDS = 0.35;
+constexpr float64 FADE_OUT_SECONDS = 0.9;
+constexpr float64 BLACK_HOLD_SECONDS = 0.3;
+constexpr float64 FADE_IN_SECONDS = 0.8;
+constexpr float32 DOOR_SWING_DEGREES = 25;
 constexpr float64 VERIFY_STEP_SECONDS = 1.0 / 60;
 volatile std::sig_atomic_t gShouldStop = 0;
+
+struct DoorPart final
+{
+    usize Index = 0;
+    math::Affine3 Closed;
+};
 
 struct Level final
 {
@@ -72,6 +95,9 @@ struct Level final
     camera::CameraControlView Aim;
     math::Vector3d EyeWorld;
     math::Vector3 DoorWorld;
+    math::Vector3 HingeWorld;
+    DoorPart Panel;
+    DoorPart Handle;
     float32 Speed = 0;
 };
 
@@ -95,23 +121,34 @@ PrepareLevel(std::string_view root, const Room& room, std::string_view spawnId, 
 
     const parsing::JsonValue objects = outLevel.Snapshot.Manifest.Root().Get("objects");
     bool hasDoor = false;
+    bool hasHandle = false;
     for (usize i = 0; i < objects.Count(); ++i)
     {
         const parsing::JsonValue object = objects.At(i);
         std::string_view id;
-        bool isCollider = false;
-        if (object.Get("entity").String(id) == true && id == room.DoorEntity &&
-            object.Get("staticCollider").Boolean(isCollider) == true && isCollider == true)
+        if (object.Get("entity").String(id) == false)
         {
-            outLevel.DoorWorld = outLevel.Scene.Items[i].MeshToWorld.Translation;
+            continue;
+        }
+        bool isCollider = false;
+        if (id == room.DoorEntity && object.Get("staticCollider").Boolean(isCollider) == true && isCollider == true)
+        {
+            const math::Affine3 closed = outLevel.Scene.Items[i].MeshToWorld;
+            outLevel.Panel = {i, closed};
+            outLevel.DoorWorld = closed.Translation;
+            outLevel.HingeWorld = closed.Translation - closed.Columns[0] * static_cast<float32>(room.DoorSide * 0.5);
             hasDoor = true;
-            break;
+        }
+        if (id == room.HandleEntity)
+        {
+            outLevel.Handle = {i, outLevel.Scene.Items[i].MeshToWorld};
+            hasHandle = true;
         }
     }
-    if (hasDoor == false)
+    if (hasDoor == false || hasHandle == false)
     {
         std::fprintf(stderr,
-                     "%s: restore the route door and its Static Collider, then prepare the World.\n",
+                     "%s: restore the door, its Static Collider and its handle, then prepare the World.\n",
                      room.Name);
         return false;
     }
@@ -221,7 +258,7 @@ void ClearHeldActions(input::InputSystem& inoutInput, const input::KeyboardSnaps
 }
 
 [[nodiscard]] bool
-UpdateView(first_person::PlayerRenderer& inoutRenderer, const Level& level, uint32 width, uint32 height) noexcept
+UpdateView(anima::WalkthroughPresenter& inoutRenderer, const Level& level, uint32 width, uint32 height) noexcept
 {
     math::Quaternion orientation;
     if (camera::TryComputeControlOrientation(level.Aim, orientation) != camera::CameraStatus::Success)
@@ -251,7 +288,89 @@ UpdateView(first_person::PlayerRenderer& inoutRenderer, const Level& level, uint
         return false;
     }
     view.WorldToClip = viewToClip * worldToView;
-    return inoutRenderer.Update(level.Scene, view) == rhi::RasterStatus::Ready;
+    return inoutRenderer.Update(level.Scene.Meshes.AsView(), level.Scene.Items.AsView(), level.Scene.Inputs, view) ==
+           rhi::RasterStatus::Ready;
+}
+
+enum class DoorPhase : uint8
+{
+    Idle,
+    Swinging,
+    Covered,
+    Revealing,
+};
+
+struct DoorSequence final
+{
+    DoorPhase Phase = DoorPhase::Idle;
+    float64 Age = 0;
+    bool HasRejectedDestination = false;
+    bool HasShownSwing = false;
+};
+
+[[nodiscard]] float32 ComputeBlackOpacity(const DoorSequence& door) noexcept
+{
+    switch (door.Phase)
+    {
+        case DoorPhase::Idle:
+            return 0;
+        case DoorPhase::Swinging:
+            return static_cast<float32>(math::Clamp((door.Age - FADE_DELAY_SECONDS) / FADE_OUT_SECONDS, 0.0, 1.0));
+        case DoorPhase::Covered:
+            return 1;
+        case DoorPhase::Revealing:
+            return static_cast<float32>(1 - math::Clamp((door.Age - BLACK_HOLD_SECONDS) / FADE_IN_SECONDS, 0.0, 1.0));
+    }
+    return 0;
+}
+
+void RotatePart(Level& inoutLevel, const DoorPart& part, math::Quaternion swing) noexcept
+{
+    math::Affine3 transformed;
+    for (usize axis = 0; axis < 3; ++axis)
+    {
+        transformed.Columns[axis] = math::Rotate(swing, part.Closed.Columns[axis]);
+    }
+    transformed.Translation =
+        inoutLevel.HingeWorld + math::Rotate(swing, part.Closed.Translation - inoutLevel.HingeWorld);
+    inoutLevel.Scene.Items[part.Index].MeshToWorld = transformed;
+}
+
+[[nodiscard]] bool SwingDoor(Level& inoutLevel, float64 age) noexcept
+{
+    const float64 progress = math::Clamp(age / DOOR_SWING_SECONDS, 0.0, 1.0);
+    const float32 angle =
+        math::DegreesToRadians(DOOR_SWING_DEGREES) * static_cast<float32>(math::Sin(progress * math::kHalfPi));
+    math::Quaternion swing;
+    if (math::TryFromAxisAngle({0, 1, 0}, angle, swing) != math::MathStatus::Success)
+    {
+        return false;
+    }
+    RotatePart(inoutLevel, inoutLevel.Panel, swing);
+    RotatePart(inoutLevel, inoutLevel.Handle, swing);
+    return true;
+}
+
+void PlayDoorCreak(anima::WalkthroughAudio& audio, const Level& level) noexcept
+{
+    math::Quaternion orientation;
+    if (camera::TryComputeControlOrientation(level.Aim, orientation) != camera::CameraStatus::Success)
+    {
+        return;
+    }
+    const math::Vector3 forward = math::Rotate(orientation, {0, 0, -1});
+    const math::Vector3 up = math::Rotate(orientation, {0, 1, 0});
+    const ludus::audio::AudioVec3 ear{static_cast<float32>(level.EyeWorld.X),
+                                      static_cast<float32>(level.EyeWorld.Y),
+                                      static_cast<float32>(level.EyeWorld.Z)};
+    if (audio.PlayDoor({level.DoorWorld.X, level.DoorWorld.Y, level.DoorWorld.Z},
+                       {.PanningPosition = ear,
+                        .AttenuationPosition = ear,
+                        .Forward = {forward.X, forward.Y, forward.Z},
+                        .Up = {up.X, up.Y, up.Z}}) == false)
+    {
+        std::fputs("Door creak could not play. Check the cue in the audio catalog.\n", stderr);
+    }
 }
 
 struct VerificationInput final
@@ -332,13 +451,14 @@ void AdvanceVerification(VerificationInput& inoutScript,
     core::UniquePtr<Level> active = Move(inoutInitial);
     const Room* room = &OPENING;
     core::UniquePtr<Level> next;
-    first_person::PlayerRenderer raster;
+    anima::WalkthroughPresenter raster;
+    anima::WalkthroughAudio audio;
     input::InputSystem keyboard;
     if (raster.Open(device) == false || keyboard.IsValid() == false)
     {
         return false;
     }
-    if (check == Check::None)
+    if (check == Check::None || check == Check::Startup)
     {
         window.AttachKeyboardSink({RecordInput, ResetInput, &keyboard});
     }
@@ -355,8 +475,10 @@ void AdvanceVerification(VerificationInput& inoutScript,
     uint64 previous = time::NowTicks();
     bool hasPresented = false;
     bool wasNearDoor = false;
-    bool hasDoorError = false;
+    bool hasAudio = false;
+    DoorSequence door;
     VerificationInput script;
+    const bool shouldReplay = check == Check::Route || check == Check::RejectedDestination;
     while (gShouldStop == 0 && window.HandleEvent({}) == true)
     {
         const platform::NativeWindowInfo native = window.GetNativeWindowInfo();
@@ -367,7 +489,7 @@ void AdvanceVerification(VerificationInput& inoutScript,
             continue;
         }
         const uint64 now = time::NowTicks();
-        const float64 elapsed = check == Check::None
+        const float64 elapsed = shouldReplay == false
                                     ? static_cast<float64>(now - previous) / time::NANOSECONDS_PER_SECOND
                                     : VERIFY_STEP_SECONDS;
         previous = now;
@@ -385,7 +507,7 @@ void AdvanceVerification(VerificationInput& inoutScript,
 
         const math::Vector3d oldEyeWorld = active->EyeWorld;
         const input::RelativePointerMotion motion = window.TakeRelativePointerMotion();
-        if (check != Check::None && hasPresented == true && next.Get() == nullptr)
+        if (shouldReplay == true && hasPresented == true && door.Phase == DoorPhase::Idle)
         {
             AdvanceVerification(script, keyboard, *active, frame);
         }
@@ -402,43 +524,78 @@ void AdvanceVerification(VerificationInput& inoutScript,
         {
             window.ReleaseRelativePointer();
         }
-        if (next.Get() == nullptr && AdvancePlayer(*active, keys, motion, elapsed) == false)
+        if (hasAudio == true && audio.Service() == false)
+        {
+            hasAudio = false;
+        }
+        if (check == Check::Startup && hasPresented == true && audio.HasAudibleAmbience() == true)
+        {
+            return true;
+        }
+
+        if (door.Phase == DoorPhase::Idle && AdvancePlayer(*active, keys, motion, elapsed) == false)
         {
             return false;
         }
 
         const Room* destination = room == &OPENING ? &CORRIDOR : &OPENING;
         const bool isNearDoor = CanUseDoor(*active, *room);
-        if (next.Get() == nullptr && isNearDoor != wasNearDoor)
+        if (door.Phase == DoorPhase::Idle && isNearDoor != wasNearDoor)
         {
             anima::SetWalkthroughTitle(native, isNearDoor == true ? room->Prompt : room->Name);
+            wasNearDoor = isNearDoor;
         }
-        wasNearDoor = isNearDoor;
-        if (next.Get() == nullptr && isNearDoor == true && keys.Pressed[static_cast<usize>(input::Key::KeyE)] == true)
+        if (door.Phase == DoorPhase::Idle && isNearDoor == true &&
+            keys.Pressed[static_cast<usize>(input::Key::KeyE)] == true)
         {
+            door = {.Phase = DoorPhase::Swinging};
             anima::SetWalkthroughTitle(native, "ANIMA — Opening door…");
+            if (hasAudio == true)
+            {
+                PlayDoorCreak(audio, *active);
+            }
+        }
+        else if (door.Phase == DoorPhase::Swinging || door.Phase == DoorPhase::Revealing)
+        {
+            door.Age += elapsed;
+        }
+
+        bool hasChangedScene = false;
+        if (door.Phase == DoorPhase::Swinging)
+        {
+            if (SwingDoor(*active, door.Age) == false)
+            {
+                return false;
+            }
+            hasChangedScene = true;
+        }
+        if (door.Phase == DoorPhase::Covered && next.Get() == nullptr)
+        {
             next.Reset(new (std::nothrow) Level);
             const std::string_view spawnId = destination == &CORRIDOR ? CORRIDOR_SPAWN : RETURN_SPAWN;
-            const bool isPrepared = next.Get() != nullptr && PrepareLevel(root, *destination, spawnId, *next) == true;
-            if (isPrepared == false || UpdateView(raster, *next, width, height) == false)
+            if (next.Get() == nullptr || PrepareLevel(root, *destination, spawnId, *next) == false ||
+                UpdateView(raster, *next, width, height) == false)
             {
                 next.Reset();
-                hasDoorError = true;
-                anima::SetWalkthroughTitle(native, "ANIMA — Can't enter. See Terminal, then press E to retry.");
+                active->Scene.Items[active->Panel.Index].MeshToWorld = active->Panel.Closed;
+                active->Scene.Items[active->Handle.Index].MeshToWorld = active->Handle.Closed;
+                door = {.Phase = DoorPhase::Revealing, .HasRejectedDestination = true};
+                hasChangedScene = true;
                 std::fputs("Door destination could not be prepared. You are still in the current room.\n", stderr);
             }
-            ClearHeldActions(keyboard, keys);
+            previous = time::NowTicks();
         }
 
         const Level& drawable = next.Get() == nullptr ? *active : *next;
-        if ((isResized == true || hasPresented == false || hasDoorError == true ||
-             (next.Get() == nullptr &&
+        if ((isResized == true || hasPresented == false || hasChangedScene == true ||
+             (door.Phase == DoorPhase::Idle &&
               (oldEyeWorld != active->EyeWorld || motion.Horizontal != 0 || motion.Vertical != 0))) &&
             UpdateView(raster, drawable, width, height) == false)
         {
             return false;
         }
-        const rhi::RasterStatus presented = raster.Present(surface);
+        const float32 opacity = ComputeBlackOpacity(door);
+        const rhi::RasterStatus presented = raster.Present(surface, opacity);
         if (presented == rhi::RasterStatus::NotReady)
         {
             threading::SleepFor(time::Milliseconds(1));
@@ -446,6 +603,7 @@ void AdvanceVerification(VerificationInput& inoutScript,
         }
         if (presented != rhi::RasterStatus::Ready)
         {
+            std::fputs("Could not present the walkthrough frame and its fade.\n", stderr);
             return false;
         }
         if (hasPresented == false)
@@ -453,39 +611,75 @@ void AdvanceVerification(VerificationInput& inoutScript,
             std::puts("World ready. WASD moves, Space jumps, E uses doors, Enter captures the pointer.");
             std::fflush(stdout);
             hasPresented = true;
-        }
-        if (hasDoorError == true)
-        {
-            if (check != Check::None)
+            const std::string_view contentPath[] = {root, "/content"};
+            String contentRoot;
+            hasAudio = contentRoot.TryAppendMany(contentPath) == StringStatus::Ok &&
+                       audio.Open(contentRoot.GetView(), ludus::audio::Mode::Device) == true;
+            if (hasAudio == false && check != Check::None)
             {
-                return check == Check::RejectedDestination && room == &OPENING &&
-                       script.Current == VerificationInput::Phase::AtDoor;
+                return false;
             }
-            hasDoorError = false;
+            previous = time::NowTicks();
         }
-        if (next.Get() != nullptr)
+        if (door.Phase == DoorPhase::Swinging && opacity < 1 && door.Age > 0)
+        {
+            door.HasShownSwing = active->Scene.Items[active->Panel.Index].MeshToWorld != active->Panel.Closed &&
+                                 active->Scene.Items[active->Handle.Index].MeshToWorld != active->Handle.Closed;
+        }
+        if (door.Phase == DoorPhase::Swinging && opacity == 1)
+        {
+            if (shouldReplay == true && door.HasShownSwing == false)
+            {
+                return false;
+            }
+            door.Phase = DoorPhase::Covered;
+            std::puts("Door swung and the outgoing frame reached full black.");
+        }
+        else if (next.Get() != nullptr)
         {
             active = Move(next);
             room = destination;
-            previous = time::NowTicks();
+            door = {.Phase = DoorPhase::Revealing};
             wasNearDoor = false;
-            anima::SetWalkthroughTitle(native, room->Name);
-            std::printf("Arrived in %s at (%.2f, %.2f, %.2f).\n",
+            std::printf("Arrived in %s at (%.2f, %.2f, %.2f) behind the black frame.\n",
                         room->Name,
                         active->EyeWorld.X,
                         active->EyeWorld.Y,
                         active->EyeWorld.Z);
             std::fflush(stdout);
-            if (check != Check::None)
+        }
+        else if (door.Phase == DoorPhase::Revealing && opacity == 0)
+        {
+            const bool hasRejected = door.HasRejectedDestination;
+            door = {};
+            ClearHeldActions(keyboard, keys);
+            wasNearDoor = CanUseDoor(*active, *room);
+            const char* title = wasNearDoor == true ? room->Prompt : room->Name;
+            if (hasRejected == true)
+            {
+                title = "ANIMA — Can't enter. See Terminal, then press E to retry.";
+            }
+            anima::SetWalkthroughTitle(native, title);
+            std::puts("Door fade cleared; movement restored.");
+            if (shouldReplay == true)
             {
                 using enum VerificationInput::Phase;
-                if (check == Check::Route && room == &CORRIDOR && script.Current == AtDoor)
+                if (hasRejected == true)
+                {
+                    return check == Check::RejectedDestination && room == &OPENING && script.Current == AtDoor &&
+                           active->Scene.Items[active->Panel.Index].MeshToWorld == active->Panel.Closed &&
+                           active->Scene.Items[active->Handle.Index].MeshToWorld == active->Handle.Closed &&
+                           hasAudio == true && audio.GetPlayedDoorCues() == 1 && audio.HasAudibleAmbience() == true;
+                }
+                if (check == Check::Route && room == &CORRIDOR && script.Current == AtDoor && hasAudio == true &&
+                    audio.GetPlayedDoorCues() == 1 && audio.HasAudibleAmbience() == true)
                 {
                     script.Current = EnteredCorridor;
                 }
                 else
                 {
-                    return check == Check::Route && room == &OPENING && script.Current == AtReturnDoor;
+                    return check == Check::Route && room == &OPENING && script.Current == AtReturnDoor &&
+                           hasAudio == true && audio.GetPlayedDoorCues() == 2 && audio.HasAudibleAmbience() == true;
                 }
             }
         }
@@ -545,11 +739,16 @@ int main(int argumentCount, char** arguments)
     if (argumentCount == CHECK_ARGUMENT_COUNT)
     {
         const std::string_view option = arguments[2];
+        if (option == "--verify")
+        {
+            return Run(arguments[1], Check::Startup) ? 0 : 1;
+        }
         if (option == "--verify-route" || option == "--verify-rejected-destination")
         {
             return Run(arguments[1], option == "--verify-route" ? Check::Route : Check::RejectedDestination) ? 0 : 1;
         }
     }
-    std::fputs("Usage: anima-walkthrough PROJECT_ROOT [--verify-route | --verify-rejected-destination]\n", stderr);
+    std::fputs("Usage: anima-walkthrough PROJECT_ROOT [--verify | --verify-route | --verify-rejected-destination]\n",
+               stderr);
     return 2;
 }

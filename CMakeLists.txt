@@ -19,9 +19,12 @@ if(MSVC)
     string(REGEX REPLACE "(^| )[/-]EHsc( |$)" " " CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
 endif()
 
+add_library(anima_audio STATIC src/walkthrough_audio.cpp)
+target_link_libraries(anima_audio PUBLIC Ludus::Audio Ludus::AudioContent
+    PRIVATE Ludus::FoundationMath Ludus::FoundationThreading Ludus::FoundationTime)
+
 add_executable(ANIMA src/main.cpp)
-target_link_libraries(ANIMA PRIVATE Ludus::Audio Ludus::AudioContent Ludus::FoundationMath Ludus::FoundationThreading
-                                    Ludus::FoundationTime)
+target_link_libraries(ANIMA PRIVATE anima_audio Ludus::FoundationMath Ludus::FoundationThreading Ludus::FoundationTime)
 
 # Apply the supported application compile/link policy (C++23, no exceptions)
 # without importing engine build warnings or private targets.
@@ -29,6 +32,7 @@ if(NOT COMMAND ludus_apply_app_policy)
     message(FATAL_ERROR "The selected SDK lacks the supported Ludus application policy helper")
 endif()
 ludus_apply_app_policy(ANIMA)
+ludus_apply_app_policy(anima_audio)
 
 add_executable(anima-cook-opening tools/cook_opening.cpp)
 target_link_libraries(anima-cook-opening PRIVATE Ludus::SceneCook Ludus::PlatformEntropy)

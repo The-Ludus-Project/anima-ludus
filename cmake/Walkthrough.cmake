@@ -5,8 +5,8 @@ if(anima_default_tools STREQUAL "")
 endif()
 set(ANIMA_LUDUS_TOOLS "${anima_default_tools}" CACHE PATH "Ludus Git checkout containing the installed SDK revision")
 
-# Reuse the matching Ludus player's scene decoder, collision setup and raster
-# adapter by reference. They currently ship as player source, without an SDK target.
+# Reuse the matching Ludus player's scene decoder and collision setup by reference.
+# They currently ship as player source, without an SDK target.
 set(anima_bridge "${CMAKE_CURRENT_BINARY_DIR}/ludus-player-${Ludus_SOURCE_REVISION}")
 set(anima_player "${anima_bridge}/apps/first_person_player")
 if(NOT EXISTS "${anima_bridge}/ready")
@@ -26,23 +26,22 @@ if(NOT DEFINED CMAKE_OBJCXX_COMPILER)
 endif()
 set(CMAKE_OBJCXX_FLAGS_INIT "${CMAKE_CXX_FLAGS}")
 enable_language(OBJCXX)
-add_executable(anima-walkthrough src/walkthrough.cpp src/door_prompt.mm
+add_executable(anima-walkthrough src/walkthrough.cpp src/walkthrough_presenter.cpp src/door_prompt.mm
     "${anima_player}/playable_snapshot.cpp"
-    "${anima_player}/player_scene.cpp"
-    "${anima_player}/player_renderer.cpp")
+    "${anima_player}/player_scene.cpp")
 set_target_properties(anima-walkthrough PROPERTIES OBJCXX_STANDARD 23 OBJCXX_STANDARD_REQUIRED YES OBJCXX_EXTENSIONS NO)
 target_include_directories(anima-walkthrough PRIVATE "${anima_player}")
 target_compile_options(anima-walkthrough PRIVATE -Wall -Wextra -Wpedantic -Werror
     "$<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>")
-target_link_libraries(anima-walkthrough PRIVATE Ludus::GameplayTraversal Ludus::GameplayCamera Ludus::GameplayWeather
+target_link_libraries(anima-walkthrough PRIVATE anima_audio Ludus::GameplayTraversal Ludus::GameplayCamera Ludus::GameplayWeather
     Ludus::GraphicsRenderer Ludus::SceneFormat Ludus::Resources Ludus::FoundationParsingJson Ludus::Content
-    Ludus::FoundationFilesystem Ludus::FoundationTime Ludus::FoundationThreading Ludus::Input Ludus::Platform
+    Ludus::FoundationFilesystem Ludus::FoundationStrings Ludus::FoundationTime Ludus::FoundationThreading Ludus::Input Ludus::Platform
     "-framework AppKit")
 ludus_apply_app_policy(anima-walkthrough)
 
 set(LUDUS_SLANG_COMPILER "${ANIMA_LUDUS_TOOLS}/out/shader-tools/slang/bin/slangc" CACHE FILEPATH "Host Slang compiler")
 set(LUDUS_SPIRV_CROSS "${ANIMA_LUDUS_TOOLS}/out/shader-tools/spirv-cross/bin/spirv-cross" CACHE FILEPATH "Host SPIRV-Cross")
-ludus_compile_renderer_shaders(TARGET anima-walkthrough SHADERS renderer_flat renderer_composite)
+ludus_compile_renderer_shaders(TARGET anima-walkthrough SHADERS renderer_flat renderer_composite renderer_overlay)
 cmake_path(GET Ludus_SDK_MANIFEST PARENT_PATH anima_sdk_content)
 ludus_compile_render_graph(TARGET anima-walkthrough NAME player_raster
     MANIFEST "${anima_sdk_content}/render-graphs/default/main.lushader.json")

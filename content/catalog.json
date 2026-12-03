@@ -2,6 +2,8 @@
   "version": 1,
   "resources": [
     {"id": "source/opening-ambience", "kind": "audio-source", "path": "audio/ambience-industrial.flac"},
-    {"id": "music/opening-ambience", "kind": "music", "path": "opening-ambience.json"}
+    {"id": "music/opening-ambience", "kind": "music", "path": "opening-ambience.json"},
+    {"id": "source/door-open", "kind": "audio-source", "path": "audio/door-open.wav"},
+    {"id": "sound/door-open", "kind": "sound", "path": "door-open.json"}
   ]
 }
