@@ -3,7 +3,7 @@ name: Ludus CI
 # branches and steps as the project grows. Rerunning setup never overwrites it.
 on:
   push:
-    branches: [codex/anima-port]
+    branches: [main, codex/anima-port]
   pull_request:
   workflow_dispatch:
 permissions:
