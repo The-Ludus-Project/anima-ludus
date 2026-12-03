@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "sound/cat/paw",
+  "bus": "effects",
+  "group": "default",
+  "priority": 6,
+  "gain": 0.19952623,
+  "rate": 1,
+  "spatial": {"mode": "none", "min_distance": 1, "max_distance": 30},
+  "loop": {"enabled": false, "begin_frame": 0, "end_frame": 0},
+  "policy": {"cooldown_ms": 0, "suppress_while_active": false},
+  "variations": ["source/cat/paw-1", "source/cat/paw-2", "source/cat/paw-3", "source/cat/paw-4"]
+}

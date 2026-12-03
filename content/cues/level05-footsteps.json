@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "music/level05-footsteps",
+  "source": "source/level05-footsteps",
+  "bus": "ambience",
+  "priority": 6,
+  "gain": 0.31622777,
+  "loop": {"enabled": true, "begin_frame": 0, "end_frame": 220500}
+}
