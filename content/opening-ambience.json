@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "music/opening-ambience",
+  "source": "source/opening-ambience",
+  "bus": "ambience",
+  "priority": 6,
+  "gain": 0.39810717,
+  "loop": {"enabled": true, "begin_frame": 0, "end_frame": 19801728}
+}

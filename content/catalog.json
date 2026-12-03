@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "resources": [
+    {"id": "source/opening-ambience", "kind": "audio-source", "path": "audio/ambience-industrial.flac"},
+    {"id": "music/opening-ambience", "kind": "music", "path": "opening-ambience.json"}
+  ]
+}

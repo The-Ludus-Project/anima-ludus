@@ -12,7 +12,11 @@
   "engine": {
     "version": "0.1.0",
     "components": [
-      "FoundationBase",
+      "Audio",
+      "AudioContent",
+      "FoundationMath",
+      "FoundationThreading",
+      "FoundationTime",
       "SceneCook",
       "PlatformEntropy"
     ],

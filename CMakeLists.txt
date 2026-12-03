@@ -20,7 +20,8 @@ if(MSVC)
 endif()
 
 add_executable(ANIMA src/main.cpp)
-target_link_libraries(ANIMA PRIVATE Ludus::FoundationBase)
+target_link_libraries(ANIMA PRIVATE Ludus::Audio Ludus::AudioContent Ludus::FoundationMath Ludus::FoundationThreading
+                                    Ludus::FoundationTime)
 
 # Apply the supported application compile/link policy (C++23, no exceptions)
 # without importing engine build warnings or private targets.
@@ -41,11 +42,12 @@ set_target_properties(ANIMA PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CU
 # Install the game and any SDK runtime it loads beside the executable.
 include(GNUInstallDirs)
 install(TARGETS ANIMA RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION .)
+install(DIRECTORY content/ DESTINATION "${CMAKE_INSTALL_DATADIR}/anima/content")
 if(COMMAND ludus_install_d3d12_agility_runtime)
     ludus_install_d3d12_agility_runtime(ANIMA "${CMAKE_INSTALL_BINDIR}")
 endif()
 
 if(BUILD_TESTING)
-    add_test(NAME version_query COMMAND $<TARGET_FILE:ANIMA>)
-    set_tests_properties(version_query PROPERTIES TIMEOUT 20)
+    add_test(NAME opening_ambience COMMAND $<TARGET_FILE:ANIMA> --verify-ambience "${CMAKE_CURRENT_SOURCE_DIR}/content")
+    set_tests_properties(opening_ambience PROPERTIES TIMEOUT 45)
 endif()
