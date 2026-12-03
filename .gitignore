@@ -1,0 +1,11 @@
+# Ludus project — ignore machine-local state and build output (P04).
+/out/
+/CMakeUserPresets.json
+/.vscode/settings.json
+/.ludus/
+# Scene-asset writer lock (flock target, recreated on demand).
+/assets/.scene-writer.lock
+/assets/catalog.json
+/assets/objects/
+# macOS Finder metadata.
+.DS_Store

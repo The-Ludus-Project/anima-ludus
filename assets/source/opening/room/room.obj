@@ -1,0 +1,197 @@
+# ANIMA opening and side-room blockout. Units are metres.
+mtllib room.mtl
+
+o Opening_floor
+usemtl Floor
+v -5 0 5
+v 5 0 5
+v 5 0 -5
+v -5 0 -5
+vt 0 0
+vt 5 0
+vt 5 5
+vt 0 5
+f 1/1 2/2 3/3
+f 1/1 3/3 4/4
+
+o Opening_ceiling
+usemtl Ceiling
+v -5 3 -5
+v 5 3 -5
+v 5 3 5
+v -5 3 5
+vt 0 0
+vt 5 0
+vt 5 5
+vt 0 5
+f 5/5 6/6 7/7
+f 5/5 7/7 8/8
+
+o Opening_west_wall
+usemtl Wall
+v -5 0 5
+v -5 0 -5
+v -5 3 -5
+v -5 3 5
+vt 0 0
+vt 5 0
+vt 5 1.5
+vt 0 1.5
+f 9/9 10/10 11/11
+f 9/9 11/11 12/12
+
+o Opening_south_wall
+usemtl Wall
+v -5 3 5
+v 5 3 5
+v 5 0 5
+v -5 0 5
+vt 0 0
+vt 5 0
+vt 5 1.5
+vt 0 1.5
+f 13/13 14/14 15/15
+f 13/13 15/15 16/16
+
+o East_wall_left_of_doorway
+usemtl Wall
+v 5 3 1.9
+v 5 3 -5
+v 5 0 -5
+v 5 0 1.9
+vt 0 0
+vt 3.45 0
+vt 3.45 1.5
+vt 0 1.5
+f 17/17 18/18 19/19
+f 17/17 19/19 20/20
+
+o East_wall_right_of_doorway
+usemtl Wall
+v 5 3 5
+v 5 3 3.1
+v 5 0 3.1
+v 5 0 5
+vt 0 0
+vt 0.95 0
+vt 0.95 1.5
+vt 0 1.5
+f 21/21 22/22 23/23
+f 21/21 23/23 24/24
+
+o East_doorway_lintel
+usemtl Wall
+v 5 3 3.1
+v 5 3 1.9
+v 5 2.2 1.9
+v 5 2.2 3.1
+vt 0 0
+vt 0.6 0
+vt 0.6 0.4
+vt 0 0.4
+f 25/25 26/26 27/27
+f 25/25 27/27 28/28
+
+o North_wall_left_of_exit
+usemtl Wall
+v -5 0 -5
+v 1.9 0 -5
+v 1.9 3 -5
+v -5 3 -5
+vt 0 0
+vt 3.45 0
+vt 3.45 1.5
+vt 0 1.5
+f 29/29 30/30 31/31
+f 29/29 31/31 32/32
+
+o North_wall_right_of_exit
+usemtl Wall
+v 3.1 0 -5
+v 5 0 -5
+v 5 3 -5
+v 3.1 3 -5
+vt 0 0
+vt 0.95 0
+vt 0.95 1.5
+vt 0 1.5
+f 33/33 34/34 35/35
+f 33/33 35/35 36/36
+
+o North_exit_lintel
+usemtl Wall
+v 1.9 2.2 -5
+v 3.1 2.2 -5
+v 3.1 3 -5
+v 1.9 3 -5
+vt 0 0
+vt 0.6 0
+vt 0.6 0.4
+vt 0 0.4
+f 37/37 38/38 39/39
+f 37/37 39/39 40/40
+
+o Side_room_floor
+usemtl Floor
+v 5 0 5
+v 11.2 0 5
+v 11.2 0 -1
+v 5 0 -1
+vt 0 0
+vt 3.1 0
+vt 3.1 3
+vt 0 3
+f 41/41 42/42 43/43
+f 41/41 43/43 44/44
+
+o Side_room_ceiling
+usemtl Ceiling
+v 5 3 -1
+v 11.2 3 -1
+v 11.2 3 5
+v 5 3 5
+vt 0 0
+vt 3.1 0
+vt 3.1 3
+vt 0 3
+f 45/45 46/46 47/47
+f 45/45 47/47 48/48
+
+o Side_room_north_wall
+usemtl Wall
+v 5 0 -1
+v 11.2 0 -1
+v 11.2 3 -1
+v 5 3 -1
+vt 0 0
+vt 3.1 0
+vt 3.1 1.5
+vt 0 1.5
+f 49/49 50/50 51/51
+f 49/49 51/51 52/52
+
+o Side_room_south_wall
+usemtl Wall
+v 5 3 5
+v 11.2 3 5
+v 11.2 0 5
+v 5 0 5
+vt 0 0
+vt 3.1 0
+vt 3.1 1.5
+vt 0 1.5
+f 53/53 54/54 55/55
+f 53/53 55/55 56/56
+
+o Side_room_east_wall
+usemtl Wall
+v 11.2 3 5
+v 11.2 3 -1
+v 11.2 0 -1
+v 11.2 0 5
+vt 0 0
+vt 3 0
+vt 3 1.5
+vt 0 1.5
+f 57/57 58/58 59/59
+f 57/57 59/59 60/60

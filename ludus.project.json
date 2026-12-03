@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "name": "ANIMA",
+  "provider": "cmake",
+  "source_dir": ".",
+  "preset": "macos-clang-development",
+  "target": "ANIMA",
+  "run": {
+    "cwd": ".",
+    "args": []
+  },
+  "engine": {
+    "version": "0.1.0",
+    "components": [
+      "FoundationBase",
+      "SceneCook",
+      "PlatformEntropy"
+    ],
+    "features": []
+  },
+  "template": {
+    "id": "minimal",
+    "version": 7
+  }
+}

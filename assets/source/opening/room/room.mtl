@@ -1,0 +1,14 @@
+newmtl Floor
+Kd 1 1 1
+Ks 0 0 0
+map_Kd floor.png
+
+newmtl Wall
+Kd 1 1 1
+Ks 0 0 0
+map_Kd wall.png
+
+newmtl Ceiling
+Kd 1 1 1
+Ks 0 0 0
+map_Kd ceiling.png

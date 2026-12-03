@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "world": "authoring/opening.world.json",
+  "controller": "firstPerson",
+  "spawn": "opening-spawn",
+  "renderer": "raster"
+}

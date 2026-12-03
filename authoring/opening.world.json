@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "schema": "ludus.world.default.v1",
+  "entities": [
+    {
+      "id": "a9b656c2-27d8-4e6a-b29c-d8932afba207",
+      "name": "Room walls",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/4fdcb1c9-8d7b-5fe4-98e1-2fecd113c4ee",
+        "mesh": "mesh/993327aa-feca-5804-8913-3049e73f2831",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "7b1a6b8b-ef11-4701-ba0e-b18d09000667",
+      "name": "Room floors",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/a7c4f9d2-599b-51e4-9726-2b149958d289",
+        "mesh": "mesh/ce6fb1d2-97ba-513b-a538-303b1b52d45f",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "5efa06b6-963f-42e7-ac26-4c69667d81b8",
+      "name": "Room ceilings",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/acf1d667-6781-5f9f-8caa-1307016a6622",
+        "mesh": "mesh/367c15be-9cfe-56d0-a81c-cf42142a0879",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "a3ec68ff-552b-4018-ad33-85166db10b49",
+      "name": "Table",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/f1aa3cde-8f3a-565d-a1ee-81bba15fcbf7",
+        "mesh": "mesh/c9d36601-4e76-560a-adad-3700c79cdda1",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          4.206,
+          0,
+          -1.694
+        ],
+        "rotation": [
+          0,
+          90,
+          0
+        ],
+        "scale": [
+          1.436,
+          0.951,
+          1.485
+        ]
+      }
+    },
+    {
+      "id": "268f73fd-9150-4e95-b440-6ec44678957a",
+      "name": "Filing cabinet",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/d89f64ce-4459-5d67-bc13-37af86592737",
+        "mesh": "mesh/19bfa470-a43c-511d-95e7-3b06fb6ea7d8",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          4.291,
+          1.086,
+          -4.151
+        ],
+        "rotation": [
+          0,
+          -22.5,
+          0
+        ],
+        "scale": [
+          1.67,
+          1.67,
+          1.67
+        ]
+      }
+    },
+    {
+      "id": "2dd114ae-cf1f-4691-be04-4d8221cdfe55",
+      "name": "Cage",
+      "components": {},
+      "scene": {
+        "material": "material/b035b195-fa6a-5cae-b26f-f8fa124fe270",
+        "mesh": "mesh/1233ee86-7837-5ca5-97ad-6cf4d418cdb4",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          4.206,
+          1.584,
+          -1.35
+        ],
+        "rotation": [
+          0,
+          10.5,
+          0
+        ],
+        "scale": [
+          1.98,
+          2.265,
+          1.84
+        ]
+      }
+    },
+    {
+      "id": "e83e47f4-d12a-44b6-a51e-3c33c47344a7",
+      "name": "Chair",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/5e8e185e-3ced-55a6-a1dd-ce7a23f55105",
+        "mesh": "mesh/345805df-89f7-58b8-9071-3bc83a5776cf",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          2.85,
+          0.72,
+          -1.6
+        ],
+        "rotation": [
+          0,
+          169.7,
+          0
+        ],
+        "scale": [
+          1.6,
+          1.6,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "79e746a7-c7f1-465e-8a2d-a4364df7efc9",
+      "name": "Drawer",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/7668b5e8-3218-56d9-aa5b-93f92d317345",
+        "mesh": "mesh/0a1d0ad1-cfa8-5b3c-a006-beddc90e6b6c",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          -4.62,
+          0.64,
+          -2.2
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1.6,
+          1.6,
+          1.6
+        ]
+      }
+    },
+    {
+      "id": "ceiling-light",
+      "name": "Opening ceiling light",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 2.6,
+          "z": 0.078,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1,
+          "g": 0.85,
+          "b": 0.6,
+          "intensity": 28,
+          "range": 9,
+          "innerAngle": 25,
+          "outerAngle": 30
+        }
+      }
+    },
+    {
+      "id": "side-light",
+      "name": "Side room light",
+      "components": {
+        "transform": {
+          "x": 8.2,
+          "y": 2.6,
+          "z": 2,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1,
+          "g": 0.25,
+          "b": 0.2,
+          "intensity": 16,
+          "range": 7,
+          "innerAngle": 25,
+          "outerAngle": 30
+        }
+      }
+    },
+    {
+      "id": "north-exit",
+      "name": "North exit door",
+      "components": {
+        "transform": {
+          "x": 2.5,
+          "y": 1.1,
+          "z": -5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1.2,
+          "sy": 2.2,
+          "sz": 0.16
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.28,
+          "g": 0.19,
+          "b": 0.14
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "side-table",
+      "name": "Side room blockout table",
+      "components": {
+        "transform": {
+          "x": 9.8,
+          "y": 0.4,
+          "z": 3.8,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1.4,
+          "sy": 0.8,
+          "sz": 0.8
+        },
+        "renderable": {
+          "mesh": "mesh.cube",
+          "texture": "",
+          "visible": true,
+          "r": 0.24,
+          "g": 0.18,
+          "b": 0.14
+        },
+        "staticCollider": {}
+      }
+    },
+    {
+      "id": "opening-spawn",
+      "name": "Opening room walkthrough spawn",
+      "components": {
+        "transform": {
+          "x": 0,
+          "y": 1.6,
+          "z": 1.908,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 2.6
+        }
+      }
+    }
+  ],
+  "scene": {
+    "camera": {
+      "eye": [
+        0,
+        1.6,
+        1.908
+      ],
+      "target": [
+        1.2,
+        1.25,
+        -1.6
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 1.13446
+    },
+    "id": "98bd4370-d758-40a9-b139-5d8e71f99a74",
+    "imports": [
+      "scene/70aaf634-1e06-435c-9534-1572a8924339",
+      "scene/372af39d-c929-420c-8f93-07a089f1f74f",
+      "scene/5b13fa71-ace1-406b-8e57-c55c58d18f84",
+      "scene/854ffbf6-ec6a-4223-8945-9f9825877dfd",
+      "scene/8e945f48-7971-4f49-b86b-618e8f511a6b",
+      "scene/013a7eca-7e1d-4950-8169-702cf81a63f3"
+    ],
+    "name": "Opening Room",
+    "profile": "resident-reference-v1",
+    "version": 1
+  }
+}
