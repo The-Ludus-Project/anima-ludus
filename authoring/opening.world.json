@@ -413,6 +413,34 @@
       }
     },
     {
+      "id": "3f3297e5-81bc-45cb-afc2-41a69956af12",
+      "name": "Flashlight pickup",
+      "components": {},
+      "scene": {
+        "material": "material/2c2a84b2-d908-519a-a7d9-c35355e3a427",
+        "mesh": "mesh/9082cc59-4562-5c44-9f2e-94b742e5f1ab",
+        "parent": "",
+        "basis": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+        "position": [0.25, 0.041, -1.25],
+        "rotation": [0, -20, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    {
+      "id": "20c85d22-aab3-4859-b1ff-0f5b0acbd993",
+      "name": "Flashlight lens",
+      "components": {},
+      "scene": {
+        "material": "material/d3aa1cca-d2c3-592c-a579-628f3b275ecf",
+        "mesh": "mesh/8bb27663-2d38-5ecb-bdb3-d82113b56818",
+        "parent": "3f3297e5-81bc-45cb-afc2-41a69956af12",
+        "basis": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+        "position": [0, 0, 0],
+        "rotation": [0, 0, 0],
+        "scale": [1, 1, 1]
+      }
+    },
+    {
       "id": "opening-spawn",
       "name": "Opening room walkthrough spawn",
       "components": {
@@ -504,7 +532,8 @@
       "scene/5b13fa71-ace1-406b-8e57-c55c58d18f84",
       "scene/854ffbf6-ec6a-4223-8945-9f9825877dfd",
       "scene/8e945f48-7971-4f49-b86b-618e8f511a6b",
-      "scene/013a7eca-7e1d-4950-8169-702cf81a63f3"
+      "scene/013a7eca-7e1d-4950-8169-702cf81a63f3",
+      "scene/1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"
     ],
     "name": "Opening Room",
     "profile": "resident-reference-v1",

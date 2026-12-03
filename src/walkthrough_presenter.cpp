@@ -130,8 +130,14 @@ bool WalkthroughPresenter::prepareComposite() noexcept
 Status WalkthroughPresenter::Update(BorrowedView<const renderer::RenderGraphMesh> meshes,
                                     BorrowedView<const renderer::RenderGraphItem> items,
                                     const renderer::SceneShaderInputs& inputs,
-                                    const renderer::ViewDescription& view) noexcept
+                                    const renderer::ViewDescription& view,
+                                    bool hasChangedContent) noexcept
 {
+    // A stable content revision lets the graph reuse its scene for camera-only updates.
+    if (hasChangedContent == true || mContentRevision == 0)
+    {
+        ++mContentRevision;
+    }
     renderer::RenderGraphReport report;
     const Status status = Await(mGraph.Update(meshes,
                                               items,
@@ -140,7 +146,7 @@ Status WalkthroughPresenter::Update(BorrowedView<const renderer::RenderGraphMesh
                                               renderer::RenderGraphCoveragePolicy::RejectIncomplete,
                                               report,
                                               &inputs,
-                                              1),
+                                              mContentRevision),
                                 [this] { return mGraph.Poll(); });
     if (status != Status::Ready)
     {
@@ -175,6 +181,51 @@ bool WalkthroughPresenter::prepareFade(float32 opacity) noexcept
         mHasFade = true;
     }
     mFadeOpacity = opacity;
+    return true;
+}
+
+bool WalkthroughPresenter::ReadCentreBrightness(float32& outBrightness) noexcept
+{
+    constexpr uint32 SAMPLE_WIDTH = 16;
+    constexpr usize TEXEL_BYTES = 4;
+    constexpr usize ROW_BYTES = SAMPLE_WIDTH * TEXEL_BYTES;
+    constexpr float32 COLOR_CHANNELS = 3;
+    rhi::TextureHandle texture;
+    rhi::TextureAspect aspect;
+    if (mWidth < SAMPLE_WIDTH || mHeight < SAMPLE_WIDTH ||
+        mGraph.GetExportAllocation(mColorOutput, texture, aspect) != Status::Ready ||
+        aspect != rhi::TextureAspect::Color)
+    {
+        return false;
+    }
+    const rhi::TextureRegion region{.X = (mWidth - SAMPLE_WIDTH) / 2,
+                                    .Y = (mHeight - SAMPLE_WIDTH) / 2,
+                                    .Width = SAMPLE_WIDTH,
+                                    .Height = SAMPLE_WIDTH};
+    rhi::ReadbackTicket ticket;
+    const Status requested = rhi::RequestTextureReadback(mDevice, texture, region, ROW_BYTES, ticket);
+    if (requested != Status::Pending)
+    {
+        return false;
+    }
+    const Status available = Await(requested, [&] {
+        static_cast<void>(rhi::PollLifetime(mDevice));
+        return rhi::GetStatus(mDevice, ticket);
+    });
+    uint8 pixels[ROW_BYTES * SAMPLE_WIDTH];
+    const bool hasRead =
+        available == Status::Ready && rhi::CopyReadback(mDevice, ticket, pixels, sizeof(pixels)) == Status::Ready;
+    static_cast<void>(rhi::Release(mDevice, ticket));
+    if (hasRead == false)
+    {
+        return false;
+    }
+    uint32 sum = 0;
+    for (usize i = 0; i < sizeof(pixels); i += TEXEL_BYTES)
+    {
+        sum += static_cast<uint32>(pixels[i]) + pixels[i + 1] + pixels[i + 2];
+    }
+    outBrightness = static_cast<float32>(sum) / (SAMPLE_WIDTH * SAMPLE_WIDTH * COLOR_CHANNELS);
     return true;
 }
 

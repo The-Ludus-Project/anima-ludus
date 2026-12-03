@@ -15,9 +15,11 @@ public:
     Update(ludus::foundation::BorrowedView<const ludus::graphics::renderer::RenderGraphMesh> meshes,
            ludus::foundation::BorrowedView<const ludus::graphics::renderer::RenderGraphItem> items,
            const ludus::graphics::renderer::SceneShaderInputs& inputs,
-           const ludus::graphics::renderer::ViewDescription& view) noexcept;
+           const ludus::graphics::renderer::ViewDescription& view,
+           bool hasChangedContent) noexcept;
     [[nodiscard]] ludus::graphics::rhi::RasterStatus Present(ludus::graphics::rhi::SurfaceHandle surface,
                                                              ludus::foundation::float32 opacity) noexcept;
+    [[nodiscard]] bool ReadCentreBrightness(ludus::foundation::float32& outBrightness) noexcept;
 
 private:
     [[nodiscard]] bool prepareComposite() noexcept;
@@ -34,6 +36,7 @@ private:
     ludus::foundation::uint32 mHeight = 0;
     ludus::foundation::uint32 mColorOutput = 0;
     ludus::foundation::uint64 mRevision = 0;
+    ludus::foundation::uint64 mContentRevision = 0;
     ludus::foundation::float32 mFadeOpacity = 0;
     bool mHasComposite = false;
     bool mNeedsComposite = true;

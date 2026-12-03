@@ -3,6 +3,7 @@
 #include "player_scene.h"
 #include "player_view.h"
 #include "walkthrough_audio.hpp"
+#include "walkthrough_flashlight.hpp"
 #include "walkthrough_presenter.hpp"
 
 #include <ludus/content/content.h>
@@ -30,6 +31,7 @@ namespace camera = ludus::gameplay::camera;
 namespace first_person = ludus::first_person;
 namespace renderer = ludus::graphics::renderer;
 namespace rhi = ludus::graphics::rhi;
+using anima::FlashlightState;
 using ludus::gameplay::traversal::WalkingController;
 
 enum class Check : uint8
@@ -37,6 +39,7 @@ enum class Check : uint8
     None,
     Startup,
     Route,
+    Flashlight,
     RejectedDestination,
 };
 
@@ -92,6 +95,7 @@ struct Level final
     first_person::PlayableSnapshot Snapshot;
     first_person::PlayerScene Scene;
     WalkingController Walk;
+    anima::WalkthroughFlashlight Flashlight;
     camera::CameraControlView Aim;
     math::Vector3d EyeWorld;
     math::Vector3 DoorWorld;
@@ -153,6 +157,15 @@ PrepareLevel(std::string_view root, const Room& room, std::string_view spawnId, 
         return false;
     }
 
+    if (outLevel.Flashlight.Bind(outLevel.Snapshot, &room == &OPENING, outLevel.Scene) == false)
+    {
+        std::fprintf(
+            stderr,
+            "%s: prepare the World with the flashlight pickup in the opening room and room for two spotlights.\n",
+            room.Name);
+        return false;
+    }
+
     for (const first_person::PlayerSpawn& spawn : outLevel.Snapshot.Spawns)
     {
         if (spawn.Entity != spawnId)
@@ -189,6 +202,28 @@ PrepareLevel(std::string_view root, const Room& room, std::string_view spawnId, 
     return depth >= 0 && depth <= DOOR_REACH_METRES &&
            math::Abs(level.EyeWorld.X - level.DoorWorld.X) <= DOOR_HALF_WIDTH_METRES &&
            math::Abs(level.EyeWorld.Y - level.DoorWorld.Y) <= DOOR_HALF_HEIGHT_METRES;
+}
+
+[[nodiscard]] const char* GetRoomPrompt(const Room& room, const Level& level, FlashlightState flashlight) noexcept
+{
+    if (flashlight == FlashlightState::OnGround && level.Flashlight.IsInReach(level.EyeWorld) == true)
+    {
+        return "ANIMA — [E] Pick up flashlight";
+    }
+    if (CanUseDoor(level, room) == true)
+    {
+        return room.Prompt;
+    }
+    switch (flashlight)
+    {
+        case FlashlightState::CarriedOff:
+            return "ANIMA — [F] Turn flashlight on";
+        case FlashlightState::CarriedOn:
+            return "ANIMA — [F] Turn flashlight off";
+        case FlashlightState::OnGround:
+            return room.Name;
+    }
+    return room.Name;
 }
 
 void RecordInput(void* context, const input::KeyboardRecord& record) noexcept
@@ -257,21 +292,26 @@ void ClearHeldActions(input::InputSystem& inoutInput, const input::KeyboardSnaps
     return true;
 }
 
-[[nodiscard]] bool
-UpdateView(anima::WalkthroughPresenter& inoutRenderer, const Level& level, uint32 width, uint32 height) noexcept
+[[nodiscard]] bool UpdateView(anima::WalkthroughPresenter& inoutRenderer,
+                              Level& inoutLevel,
+                              FlashlightState flashlight,
+                              uint32 width,
+                              uint32 height,
+                              bool hasChangedContent) noexcept
 {
     math::Quaternion orientation;
-    if (camera::TryComputeControlOrientation(level.Aim, orientation) != camera::CameraStatus::Success)
+    if (camera::TryComputeControlOrientation(inoutLevel.Aim, orientation) != camera::CameraStatus::Success)
     {
         return false;
     }
     renderer::ViewDescription view;
-    view.CameraPosition = {static_cast<float32>(level.EyeWorld.X),
-                           static_cast<float32>(level.EyeWorld.Y),
-                           static_cast<float32>(level.EyeWorld.Z)};
+    view.CameraPosition = {static_cast<float32>(inoutLevel.EyeWorld.X),
+                           static_cast<float32>(inoutLevel.EyeWorld.Y),
+                           static_cast<float32>(inoutLevel.EyeWorld.Z)};
     view.CameraForward = math::Rotate(orientation, {0, 0, -1});
     view.Depth = renderer::DepthConvention::ReverseZ;
-    view.Atmosphere = level.Snapshot.Atmosphere;
+    view.Atmosphere = inoutLevel.Snapshot.Atmosphere;
+    inoutLevel.Flashlight.Update(flashlight, view.CameraPosition, orientation, inoutLevel.Scene);
 
     math::Matrix4 worldToView;
     math::Matrix4 viewToClip;
@@ -279,7 +319,7 @@ UpdateView(anima::WalkthroughPresenter& inoutRenderer, const Level& level, uint3
     constexpr float32 FAR_METRES = 80.0F;
     if (first_person::TryBuildPlayerWorldToView(view.CameraPosition, orientation, worldToView) !=
             math::MathStatus::Success ||
-        math::TryPerspectiveReverseZ(level.Snapshot.Scene.VerticalFov,
+        math::TryPerspectiveReverseZ(inoutLevel.Snapshot.Scene.VerticalFov,
                                      static_cast<float32>(width) / height,
                                      NEAR_METRES,
                                      FAR_METRES,
@@ -288,8 +328,11 @@ UpdateView(anima::WalkthroughPresenter& inoutRenderer, const Level& level, uint3
         return false;
     }
     view.WorldToClip = viewToClip * worldToView;
-    return inoutRenderer.Update(level.Scene.Meshes.AsView(), level.Scene.Items.AsView(), level.Scene.Inputs, view) ==
-           rhi::RasterStatus::Ready;
+    return inoutRenderer.Update(inoutLevel.Scene.Meshes.AsView(),
+                                inoutLevel.Scene.Items.AsView(),
+                                inoutLevel.Scene.Inputs,
+                                view,
+                                hasChangedContent) == rhi::RasterStatus::Ready;
 }
 
 enum class DoorPhase : uint8
@@ -379,6 +422,7 @@ struct VerificationInput final
     {
         OutsideDoor,
         WalkNorth,
+        TestFlashlight,
         WalkEast,
         AtDoor,
         EnteredCorridor,
@@ -386,6 +430,9 @@ struct VerificationInput final
         AtReturnDoor
     };
     Phase Current = Phase::OutsideDoor;
+    usize FlashlightStep = 0;
+    float32 FloorWithLightOff = 0;
+    math::Vector3 BeamDirectionWorld;
 };
 
 void IngestVerification(input::InputSystem& inoutInput, input::Key key, input::KeyTransition transition) noexcept
@@ -396,20 +443,73 @@ void IngestVerification(input::InputSystem& inoutInput, input::Key key, input::K
 
 void AdvanceVerification(VerificationInput& inoutScript,
                          input::InputSystem& inoutInput,
+                         input::RelativePointerMotion& inoutMotion,
                          const Level& level,
-                         uint64 frame) noexcept
+                         uint64 frame,
+                         bool shouldVerifyFlashlight) noexcept
 {
     using enum input::KeyTransition;
     using enum VerificationInput::Phase;
     if (inoutScript.Current == OutsideDoor && frame == 1)
     {
         IngestVerification(inoutInput, input::Key::KeyE, Down);
+        if (shouldVerifyFlashlight == true)
+        {
+            IngestVerification(inoutInput, input::Key::KeyF, Down);
+        }
     }
     if (inoutScript.Current == OutsideDoor && frame == 2)
     {
         IngestVerification(inoutInput, input::Key::KeyE, Up);
+        if (shouldVerifyFlashlight == true)
+        {
+            IngestVerification(inoutInput, input::Key::KeyF, Up);
+        }
         IngestVerification(inoutInput, input::Key::KeyW, Down);
         inoutScript.Current = WalkNorth;
+    }
+    constexpr float32 FLOOR_LOOK_MOTION = 145;
+    constexpr float32 SWEEP_LOOK_MOTION = 90;
+    if (shouldVerifyFlashlight == true && inoutScript.Current == WalkNorth && inoutScript.FlashlightStep == 0 &&
+        level.Flashlight.IsInReach(level.EyeWorld) == true)
+    {
+        IngestVerification(inoutInput, input::Key::KeyW, Up);
+        IngestVerification(inoutInput, input::Key::KeyE, Down);
+        IngestVerification(inoutInput, input::Key::KeyF, Down);
+        inoutMotion.Vertical = FLOOR_LOOK_MOTION;
+        inoutScript.Current = TestFlashlight;
+    }
+    else if (inoutScript.Current == TestFlashlight)
+    {
+        switch (inoutScript.FlashlightStep)
+        {
+            case 1:
+                IngestVerification(inoutInput, input::Key::KeyE, Up);
+                IngestVerification(inoutInput, input::Key::KeyF, Up);
+                break;
+            case 2:
+                IngestVerification(inoutInput, input::Key::KeyF, Down);
+                break;
+            case 3:
+                inoutMotion.Horizontal = SWEEP_LOOK_MOTION;
+                break;
+            case 4:
+                IngestVerification(inoutInput, input::Key::KeyF, Up);
+                inoutMotion.Horizontal = -SWEEP_LOOK_MOTION;
+                break;
+            case 5:
+                IngestVerification(inoutInput, input::Key::KeyF, Down);
+                break;
+            case 6:
+                IngestVerification(inoutInput, input::Key::KeyF, Up);
+                break;
+            default:
+                IngestVerification(inoutInput, input::Key::KeyF, Down);
+                IngestVerification(inoutInput, input::Key::KeyW, Down);
+                inoutMotion.Vertical = -FLOOR_LOOK_MOTION;
+                inoutScript.Current = WalkNorth;
+                break;
+        }
     }
     // Walk north to the far side of the furniture before cutting east to the door.
     constexpr float64 TURN_WORLD_Z = -3.9;
@@ -438,6 +538,74 @@ void AdvanceVerification(VerificationInput& inoutScript,
         IngestVerification(inoutInput, input::Key::KeyE, Down);
         inoutScript.Current = AtReturnDoor;
     }
+}
+
+[[nodiscard]] bool VerifyFlashlightFrame(VerificationInput& inoutScript,
+                                         anima::WalkthroughPresenter& presenter,
+                                         const Level& level,
+                                         FlashlightState flashlight) noexcept
+{
+    using enum VerificationInput::Phase;
+    if (inoutScript.Current == OutsideDoor)
+    {
+        return flashlight == FlashlightState::OnGround && level.Flashlight.Matches(flashlight, level.Scene) == true;
+    }
+    if (inoutScript.Current != TestFlashlight)
+    {
+        return true;
+    }
+    const usize step = inoutScript.FlashlightStep++;
+    const FlashlightState expected = step >= 2 && step <= 4 ? FlashlightState::CarriedOn : FlashlightState::CarriedOff;
+    if (flashlight != expected || level.Flashlight.Matches(flashlight, level.Scene) == false)
+    {
+        std::fprintf(stderr, "Flashlight pickup or toggle verification failed at step %zu.\n", step);
+        return false;
+    }
+    if (step == 1)
+    {
+        return presenter.ReadCentreBrightness(inoutScript.FloorWithLightOff);
+    }
+    if (step == 2)
+    {
+        float32 floorWithLightOn = 0;
+        if (presenter.ReadCentreBrightness(floorWithLightOn) == false)
+        {
+            std::fputs("Could not read the floor from the Raster graph.\n", stderr);
+            return false;
+        }
+        constexpr float32 MINIMUM_BRIGHTNESS_INCREASE = 4;
+        std::printf("Raster floor brightness with flashlight off and on: %.2f and %.2f.\n",
+                    inoutScript.FloorWithLightOff,
+                    floorWithLightOn);
+        if (floorWithLightOn < inoutScript.FloorWithLightOff + MINIMUM_BRIGHTNESS_INCREASE)
+        {
+            return false;
+        }
+        const BorrowedView<const renderer::DirectLight> lights = level.Scene.Inputs.Lights;
+        inoutScript.BeamDirectionWorld = lights[lights.GetSize() - 1].Direction;
+    }
+    if (step == 3)
+    {
+        const BorrowedView<const renderer::DirectLight> lights = level.Scene.Inputs.Lights;
+        if (inoutScript.BeamDirectionWorld == lights[lights.GetSize() - 1].Direction)
+        {
+            std::fputs("The flashlight beam did not follow the camera turn.\n", stderr);
+            return false;
+        }
+    }
+    if (step == 5)
+    {
+        float32 floorAfterTurningOff = 0;
+        constexpr float32 MAXIMUM_BRIGHTNESS_DIFFERENCE = 1;
+        if (presenter.ReadCentreBrightness(floorAfterTurningOff) == false ||
+            math::Abs(floorAfterTurningOff - inoutScript.FloorWithLightOff) > MAXIMUM_BRIGHTNESS_DIFFERENCE)
+        {
+            std::fputs("The floor did not return to its original brightness when the flashlight turned off.\n", stderr);
+            return false;
+        }
+        std::puts("Flashlight pickup, toggle, held key and camera following verified.");
+    }
+    return true;
 }
 
 [[nodiscard]] bool Play(std::string_view root,
@@ -474,11 +642,14 @@ void AdvanceVerification(VerificationInput& inoutScript,
     uint64 inputStep = 0;
     uint64 previous = time::NowTicks();
     bool hasPresented = false;
-    bool wasNearDoor = false;
+    const char* titleOrNull = nullptr;
     bool hasAudio = false;
     DoorSequence door;
+    FlashlightState flashlight = FlashlightState::OnGround;
     VerificationInput script;
-    const bool shouldReplay = check == Check::Route || check == Check::RejectedDestination;
+    const bool shouldVerifyFlashlight = check == Check::Flashlight;
+    const bool shouldReplayRoute = check == Check::Route || shouldVerifyFlashlight == true;
+    const bool shouldReplay = shouldReplayRoute == true || check == Check::RejectedDestination;
     while (gShouldStop == 0 && window.HandleEvent({}) == true)
     {
         const platform::NativeWindowInfo native = window.GetNativeWindowInfo();
@@ -506,10 +677,11 @@ void AdvanceVerification(VerificationInput& inoutScript,
         }
 
         const math::Vector3d oldEyeWorld = active->EyeWorld;
-        const input::RelativePointerMotion motion = window.TakeRelativePointerMotion();
+        input::RelativePointerMotion motion = window.TakeRelativePointerMotion();
         if (shouldReplay == true && hasPresented == true && door.Phase == DoorPhase::Idle)
         {
-            AdvanceVerification(script, keyboard, *active, frame);
+            motion = {};
+            AdvanceVerification(script, keyboard, motion, *active, frame, shouldVerifyFlashlight);
         }
         if (keyboard.ConsumeStep(++inputStep) != input::StepStatus::Ok)
         {
@@ -539,20 +711,39 @@ void AdvanceVerification(VerificationInput& inoutScript,
         }
 
         const Room* destination = room == &OPENING ? &CORRIDOR : &OPENING;
-        const bool isNearDoor = CanUseDoor(*active, *room);
-        if (door.Phase == DoorPhase::Idle && isNearDoor != wasNearDoor)
+        bool hasChangedScene = false;
+        if (door.Phase == DoorPhase::Idle)
         {
-            anima::SetWalkthroughTitle(native, isNearDoor == true ? room->Prompt : room->Name);
-            wasNearDoor = isNearDoor;
-        }
-        if (door.Phase == DoorPhase::Idle && isNearDoor == true &&
-            keys.Pressed[static_cast<usize>(input::Key::KeyE)] == true)
-        {
-            door = {.Phase = DoorPhase::Swinging};
-            anima::SetWalkthroughTitle(native, "ANIMA — Opening door…");
-            if (hasAudio == true)
+            const bool hasInteractPress = keys.Pressed[static_cast<usize>(input::Key::KeyE)];
+            const bool hasTakenFlashlight = flashlight == FlashlightState::OnGround && hasInteractPress == true &&
+                                            active->Flashlight.IsInReach(active->EyeWorld) == true;
+            if (hasTakenFlashlight == true)
             {
-                PlayDoorCreak(audio, *active);
+                flashlight = FlashlightState::CarriedOff;
+                hasChangedScene = true;
+            }
+            else if (flashlight != FlashlightState::OnGround &&
+                     keys.Pressed[static_cast<usize>(input::Key::KeyF)] == true)
+            {
+                flashlight =
+                    flashlight == FlashlightState::CarriedOn ? FlashlightState::CarriedOff : FlashlightState::CarriedOn;
+                hasChangedScene = true;
+            }
+
+            const char* prompt = GetRoomPrompt(*room, *active, flashlight);
+            if (prompt != titleOrNull)
+            {
+                anima::SetWalkthroughTitle(native, prompt);
+                titleOrNull = prompt;
+            }
+            if (hasInteractPress == true && CanUseDoor(*active, *room) == true && hasTakenFlashlight == false)
+            {
+                door = {.Phase = DoorPhase::Swinging};
+                anima::SetWalkthroughTitle(native, "ANIMA — Opening door…");
+                if (hasAudio == true)
+                {
+                    PlayDoorCreak(audio, *active);
+                }
             }
         }
         else if (door.Phase == DoorPhase::Swinging || door.Phase == DoorPhase::Revealing)
@@ -560,7 +751,6 @@ void AdvanceVerification(VerificationInput& inoutScript,
             door.Age += elapsed;
         }
 
-        bool hasChangedScene = false;
         if (door.Phase == DoorPhase::Swinging)
         {
             if (SwingDoor(*active, door.Age) == false)
@@ -574,7 +764,7 @@ void AdvanceVerification(VerificationInput& inoutScript,
             next.Reset(new (std::nothrow) Level);
             const std::string_view spawnId = destination == &CORRIDOR ? CORRIDOR_SPAWN : RETURN_SPAWN;
             if (next.Get() == nullptr || PrepareLevel(root, *destination, spawnId, *next) == false ||
-                UpdateView(raster, *next, width, height) == false)
+                UpdateView(raster, *next, flashlight, width, height, true) == false)
             {
                 next.Reset();
                 active->Scene.Items[active->Panel.Index].MeshToWorld = active->Panel.Closed;
@@ -586,11 +776,13 @@ void AdvanceVerification(VerificationInput& inoutScript,
             previous = time::NowTicks();
         }
 
-        const Level& drawable = next.Get() == nullptr ? *active : *next;
-        if ((isResized == true || hasPresented == false || hasChangedScene == true ||
-             (door.Phase == DoorPhase::Idle &&
-              (oldEyeWorld != active->EyeWorld || motion.Horizontal != 0 || motion.Vertical != 0))) &&
-            UpdateView(raster, drawable, width, height) == false)
+        Level& drawable = next.Get() == nullptr ? *active : *next;
+        const bool hasMovedView = door.Phase == DoorPhase::Idle &&
+                                  (oldEyeWorld != active->EyeWorld || motion.Horizontal != 0 || motion.Vertical != 0);
+        const bool hasChangedContent =
+            hasChangedScene == true || (hasMovedView == true && flashlight == FlashlightState::CarriedOn);
+        if ((isResized == true || hasPresented == false || hasChangedContent == true || hasMovedView == true) &&
+            UpdateView(raster, drawable, flashlight, width, height, hasChangedContent) == false)
         {
             return false;
         }
@@ -606,9 +798,14 @@ void AdvanceVerification(VerificationInput& inoutScript,
             std::fputs("Could not present the walkthrough frame and its fade.\n", stderr);
             return false;
         }
+        if (shouldVerifyFlashlight == true && door.Phase == DoorPhase::Idle &&
+            VerifyFlashlightFrame(script, raster, *active, flashlight) == false)
+        {
+            return false;
+        }
         if (hasPresented == false)
         {
-            std::puts("World ready. WASD moves, Space jumps, E uses doors, Enter captures the pointer.");
+            std::puts("World ready. WASD moves, Space jumps, E interacts, Enter captures the pointer.");
             std::fflush(stdout);
             hasPresented = true;
             const std::string_view contentPath[] = {root, "/content"};
@@ -640,7 +837,6 @@ void AdvanceVerification(VerificationInput& inoutScript,
             active = Move(next);
             room = destination;
             door = {.Phase = DoorPhase::Revealing};
-            wasNearDoor = false;
             std::printf("Arrived in %s at (%.2f, %.2f, %.2f) behind the black frame.\n",
                         room->Name,
                         active->EyeWorld.X,
@@ -653,8 +849,8 @@ void AdvanceVerification(VerificationInput& inoutScript,
             const bool hasRejected = door.HasRejectedDestination;
             door = {};
             ClearHeldActions(keyboard, keys);
-            wasNearDoor = CanUseDoor(*active, *room);
-            const char* title = wasNearDoor == true ? room->Prompt : room->Name;
+            titleOrNull = GetRoomPrompt(*room, *active, flashlight);
+            const char* title = titleOrNull;
             if (hasRejected == true)
             {
                 title = "ANIMA — Can't enter. See Terminal, then press E to retry.";
@@ -664,6 +860,12 @@ void AdvanceVerification(VerificationInput& inoutScript,
             if (shouldReplay == true)
             {
                 using enum VerificationInput::Phase;
+                if (shouldVerifyFlashlight == true && (flashlight != FlashlightState::CarriedOn ||
+                                                       active->Flashlight.Matches(flashlight, active->Scene) == false))
+                {
+                    std::fputs("Flashlight state did not survive the World change.\n", stderr);
+                    return false;
+                }
                 if (hasRejected == true)
                 {
                     return check == Check::RejectedDestination && room == &OPENING && script.Current == AtDoor &&
@@ -671,14 +873,14 @@ void AdvanceVerification(VerificationInput& inoutScript,
                            active->Scene.Items[active->Handle.Index].MeshToWorld == active->Handle.Closed &&
                            hasAudio == true && audio.GetPlayedDoorCues() == 1 && audio.HasAudibleAmbience() == true;
                 }
-                if (check == Check::Route && room == &CORRIDOR && script.Current == AtDoor && hasAudio == true &&
+                if (shouldReplayRoute == true && room == &CORRIDOR && script.Current == AtDoor && hasAudio == true &&
                     audio.GetPlayedDoorCues() == 1 && audio.HasAudibleAmbience() == true)
                 {
                     script.Current = EnteredCorridor;
                 }
                 else
                 {
-                    return check == Check::Route && room == &OPENING && script.Current == AtReturnDoor &&
+                    return shouldReplayRoute == true && room == &OPENING && script.Current == AtReturnDoor &&
                            hasAudio == true && audio.GetPlayedDoorCues() == 2 && audio.HasAudibleAmbience() == true;
                 }
             }
@@ -747,8 +949,13 @@ int main(int argumentCount, char** arguments)
         {
             return Run(arguments[1], option == "--verify-route" ? Check::Route : Check::RejectedDestination) ? 0 : 1;
         }
+        if (option == "--verify-flashlight")
+        {
+            return Run(arguments[1], Check::Flashlight) ? 0 : 1;
+        }
     }
-    std::fputs("Usage: anima-walkthrough PROJECT_ROOT [--verify | --verify-route | --verify-rejected-destination]\n",
+    std::fputs("Usage: anima-walkthrough PROJECT_ROOT "
+               "[--verify | --verify-route | --verify-flashlight | --verify-rejected-destination]\n",
                stderr);
     return 2;
 }

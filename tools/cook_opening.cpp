@@ -29,6 +29,7 @@ constexpr Source OPENING_SOURCES[] = {
     {"props", "cage.glb", "854ffbf6-ec6a-4223-8945-9f9825877dfd"},
     {"props", "chair.glb", "8e945f48-7971-4f49-b86b-618e8f511a6b"},
     {"props", "drawer.glb", "013a7eca-7e1d-4950-8169-702cf81a63f3"},
+    {"props", "flashlight.obj", "1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"},
     {"room", "level-02.obj", "c924825e-56f6-467b-b776-a46cd738e141"},
 };
 

@@ -26,7 +26,7 @@ if(NOT DEFINED CMAKE_OBJCXX_COMPILER)
 endif()
 set(CMAKE_OBJCXX_FLAGS_INIT "${CMAKE_CXX_FLAGS}")
 enable_language(OBJCXX)
-add_executable(anima-walkthrough src/walkthrough.cpp src/walkthrough_presenter.cpp src/door_prompt.mm
+add_executable(anima-walkthrough src/walkthrough.cpp src/walkthrough_presenter.cpp src/walkthrough_flashlight.cpp src/door_prompt.mm
     "${anima_player}/playable_snapshot.cpp"
     "${anima_player}/player_scene.cpp")
 set_target_properties(anima-walkthrough PROPERTIES OBJCXX_STANDARD 23 OBJCXX_STANDARD_REQUIRED YES OBJCXX_EXTENSIONS NO)
