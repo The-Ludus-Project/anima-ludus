@@ -5,7 +5,5 @@
 /.ludus/
 # Scene-asset writer lock (flock target, recreated on demand).
 /assets/.scene-writer.lock
-/assets/catalog.json
-/assets/objects/
 # macOS Finder metadata.
 .DS_Store

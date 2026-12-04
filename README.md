@@ -2,6 +2,10 @@
 
 The opening room and Levels 2–5 are authored as Ludus Worlds with source geometry, collision, lighting and first-person spawns. The macOS ANIMA walkthrough covers the opening room and Level 2, with door animation, fades, sound and the flashlight. Use the native World player to explore the later layouts.
 
+## Open the Worlds
+
+Open `ludus.project.json` in the native Editor and select any of the five Worlds in Project Explorer. The cooked catalog and objects are checked in, so a clean checkout can display them immediately. CI checks their dependencies before building the game.
+
 ## Prepare and play
 
 Use a prepared Ludus tooling checkout, its macOS Development SDK, and the matching native Editor. From this project directory, set `LUDUS_TOOLS` and `LUDUS_SDK_PREFIX` to their absolute paths. The following uses the managed toolchain from the Ludus checkout.
@@ -28,7 +32,9 @@ Run `./Play\ ANIMA.command --verify-route` to replay the round trip and check do
 
 Run `./Play\ ANIMA.command --verify-flashlight` to check pickup range, held input, on/off lighting in the Raster frame, and retained state through the round trip.
 
-The cooker rebuilds the local scene catalog and object cache after a fresh checkout or when source assets change. Open **Content** and search for **Backrooms** to find the cooked material swatches. The later level mesh sources are listed below. In the same workspace, filter by **Audio** to find sources and open Sound or Music cues for auditioning. Source geometry, authored audio cues and World placements are versioned. The cooked scene cache and local SDK paths are generated locally.
+The checkout contains project-relative scene provenance. The current Editor needs local source paths to verify imports when it prepares a playable snapshot. The cook shown above supplies those paths and updates the local catalog. When refreshing the catalog and objects for source control, run `./out/build/macos-clang-development/anima-cook-opening "$PWD" --portable` to record project-relative source paths again.
+
+Open **Content** and search for **Backrooms** to find the cooked material swatches. Filter by **Audio** to find sources and open Sound or Music cues for auditioning.
 
 ## Explore the levels
 
@@ -131,7 +137,7 @@ The OBJ files in `assets/source/late-levels` are generated from the authored God
 
 The materials retain authored colours and image textures. Water and eyes use static material approximations. The gameplay-generated tentacles, haze, animated water, PS1 shading and post-processing still need Ludus authoring.
 
-To regenerate these assets, use a copy of the supplied Godot 4.7.2 project with its assets imported. From the Ludus ANIMA checkout, export to a scratch directory, inspect the result, then update `assets/source/late-levels` and rerun the project cooker.
+To regenerate these assets, use a copy of the supplied Godot 4.7.2 project with its assets imported. From the Ludus ANIMA checkout, export to a scratch directory, inspect the result, then update `assets/source/late-levels` and rerun the project cooker with `--portable` to refresh the versioned assets.
 
 ```sh
 godot --headless --path "$ANIMA_GODOT_COPY" \
