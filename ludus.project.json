@@ -4,10 +4,10 @@
   "provider": "cmake",
   "source_dir": ".",
   "preset": "macos-clang-development",
-  "target": "ANIMA",
+  "target": "anima-walkthrough",
   "run": {
     "cwd": ".",
-    "args": []
+    "args": ["."]
   },
   "engine": {
     "version": "0.1.0",
@@ -21,6 +21,7 @@
       "PlatformEntropy",
       "GameplayCamera",
       "GameplayTraversal",
+      "GameplayWorld",
       "GraphicsRenderer",
       "Input",
       "Platform",

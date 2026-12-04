@@ -34,6 +34,7 @@ target_include_directories(anima-walkthrough PRIVATE "${anima_player}")
 target_compile_options(anima-walkthrough PRIVATE -Wall -Wextra -Wpedantic -Werror
     "$<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>")
 target_link_libraries(anima-walkthrough PRIVATE anima_audio Ludus::GameplayTraversal Ludus::GameplayCamera Ludus::GameplayWeather
+    Ludus::GameplayWorld
     Ludus::GraphicsRenderer Ludus::SceneFormat Ludus::Resources Ludus::FoundationParsingJson Ludus::Content
     Ludus::FoundationFilesystem Ludus::FoundationStrings Ludus::FoundationTime Ludus::FoundationThreading Ludus::Input Ludus::Platform
     "-framework AppKit")
