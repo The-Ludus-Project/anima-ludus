@@ -66,7 +66,20 @@ The other 34 source clips live under `content/audio` and are registered in `cont
 
 `assets/source/backrooms/backrooms-materials.obj` registers four reusable materials through Scene Cook. The carpet, wallpaper and ceiling use the original PNGs. The UVs on the swatches retain the original 2 m carpet and wallpaper repeats and approximately 1.2 m ceiling repeats. The light panel uses a warm emissive material. These swatches are separate from the Level 4 layout.
 
-`assets/source/characters/cat.glb` is the original textured, rigged model with all five animation clips. It is staged for [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390) and [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181). The playable Worlds still need the character and sound bindings, later-level composition and the PS1 shaders.
+`assets/source/characters/cat.glb` contains the original textured mesh, joint weights and five animation clips. The [cat animation pack](content/animation/cat/) has 33-joint rig metadata, inverse binds in the mesh's original palette order, and all five native Ludus LACL clips at their authored 30 Hz sample rate. Walk and run loop. Scratch, jump and the unused source clip clamp at their endpoint. The clips retain the authored joint motion. The game's root-motion constraints, character bindings and [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181) still need integration.
+
+To regenerate the pack, use the project's configured Development preset with Python 3 available. Point the cooker at a new output directory. After verifying the result, copy its five clips and `rig.json` into `content/animation/cat`.
+
+```sh
+cmake --build --preset ludus-local-macos-clang-development --target anima-cook-cat
+build=out/build/macos-clang-development
+output=$(mktemp -d "$PWD/out/cat-animation.XXXXXX")
+"$build/anima-cook-cat" --cook "$output"
+cp "$build/cat-source/rig.json" "$output/rig.json"
+"$build/anima-cook-cat" --verify "$output"
+```
+
+The `cat_rig_metadata` test checks the rig against the source GLB. The `cat_animation_packages` test compares each checked-in LACL against the reference poses at every key and midpoint, using the original skin palette and points around each joint. The error budget is 0.5 mm on those points. The installer includes the pack under `content/animation/cat`.
 
 ### Later-level mesh resources
 
