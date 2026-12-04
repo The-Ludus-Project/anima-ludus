@@ -83,9 +83,12 @@ void ReportFailure(std::string_view operation, std::string_view message) noexcep
 
 int main(int argumentCount, char** arguments)
 {
-    if (argumentCount != 2)
+    constexpr int PORTABLE_ARGUMENT_COUNT = 3;
+    const bool shouldRecordPortableOrigins =
+        argumentCount == PORTABLE_ARGUMENT_COUNT && std::string_view(arguments[2]) == "--portable";
+    if (argumentCount != 2 && shouldRecordPortableOrigins == false)
     {
-        std::fputs("Usage: anima-cook-opening ABSOLUTE_PROJECT_ROOT\n", stderr);
+        std::fputs("Usage: anima-cook-opening ABSOLUTE_PROJECT_ROOT [--portable]\n", stderr);
         return 2;
     }
 
@@ -112,8 +115,20 @@ int main(int argumentCount, char** arguments)
             return 1;
         }
         const scene::UuidSource identities{.Generate = GenerateImportUuid, .ContextOrNull = &context};
-        const scene::AssetOptions options{.UuidsOrNull = &identities, .SourceEntry = source.Entry};
-        const std::string_view directoryParts[] = {root, "/assets/source/", source.Directory};
+        constexpr std::string_view SOURCE_ROOT = "assets/source/";
+        foundation::String origin;
+        const std::string_view originParts[] = {SOURCE_ROOT, source.Directory, "/", source.Entry};
+        if (shouldRecordPortableOrigins == true && origin.TryAppendMany(originParts) != foundation::StringStatus::Ok)
+        {
+            ReportFailure(source.Entry, "Cannot build the project-relative source origin");
+            return 1;
+        }
+        const scene::AssetOptions options{
+            .UuidsOrNull = &identities,
+            .SourceOrigin = origin.GetView(),
+            .SourceEntry = source.Entry,
+        };
+        const std::string_view directoryParts[] = {root, "/", SOURCE_ROOT, source.Directory};
         foundation::String directory;
         if (directory.TryAppendMany(directoryParts) != foundation::StringStatus::Ok)
         {

@@ -21,6 +21,19 @@ jobs:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1 (Node 24)
         with:
           persist-credentials: false
+      # The validator pin is independent of the SDK revision used to build the game.
+      - name: Check out the Ludus World asset validator
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1 (Node 24)
+        with:
+          repository: The-Ludus-Project/Ludus
+          ref: b51931b6dc443a355bf24a6961e30a5f85425813
+          path: out/ludus-world-asset-tools
+          sparse-checkout: scripts/python
+          persist-credentials: false
+      - name: Verify cooked World assets
+        env:
+          PYTHONPATH: ${{ github.workspace }}/out/ludus-world-asset-tools/scripts/python
+        run: python3 -B -m ludus_tools project ci check-world-assets .
       - name: Read pinned Ludus revision
         id: ludus-revision
         run: |
