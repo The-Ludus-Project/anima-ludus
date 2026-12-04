@@ -1,0 +1,87 @@
+newmtl psx_floor
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/floor.png
+
+newmtl psx_ceiling
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/ceiling.png
+
+newmtl psx_wall
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/wall.png
+
+newmtl Unassigned-CSG-face
+Kd 0.50000000 0.50000000 0.50000000
+Pr 1
+Pm 0
+
+newmtl bk_carpet
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/bk_carpet.png
+
+newmtl bk_ceiling
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/bk_ceiling.png
+
+newmtl bk_wall
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/bk_wallpaper.png
+
+newmtl bk_light_panel
+Kd 1.00000000 0.98000002 0.89999998
+Pr 1
+Pm 0
+Ke 2.50000000 2.42500019 2.04999995
+
+newmtl IronMat
+Kd 0.17000000 0.14000000 0.12000000
+Pr 1
+Pm 0
+
+newmtl ButtonMat
+Kd 0.60000002 0.06000000 0.04000000
+Pr 1
+Pm 0
+Ke 0.71999997 0.08000001 0.04000000
+
+newmtl WaterMat
+Kd 0.08000000 0.31999999 0.36000001
+Pr 1
+Pm 0
+
+newmtl Mat_metal
+Kd 0.22000000 0.23999999 0.25999999
+Pr 1
+Pm 0
+
+newmtl Mat_knob
+Kd 0.60000002 0.55000001 0.34999999
+Pr 1
+Pm 0
+
+newmtl Mat_void
+Kd 0.00000000 0.00000000 0.00000000
+Pr 1
+Pm 0
+
+newmtl CoreMat
+Kd 0.00000000 0.00000000 0.00000000
+Pr 1
+Pm 0
+
+newmtl EyeMat
+Kd 0.69999999 0.88000000 1.00000000
+Pr 1
+Pm 0

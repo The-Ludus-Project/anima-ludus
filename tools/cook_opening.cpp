@@ -32,6 +32,14 @@ constexpr Source SOURCES[] = {
     {"opening/props", "flashlight.obj", "1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"},
     {"opening/room", "level-02.obj", "c924825e-56f6-467b-b776-a46cd738e141"},
     {"backrooms", "backrooms-materials.obj", "69df6e23-699d-400c-b1bc-43f687903f21"},
+    {"late-levels", "level-03-hall.obj", "04e59515-ec28-44be-a5e9-3a3b9fa65476"},
+    {"late-levels", "level-04-backrooms-tile.obj", "e9556e43-4764-4136-9f97-4dd897be5209"},
+    {"late-levels", "level-05-shaft.obj", "950ee10e-7bfa-409c-9954-1eada7625fa1"},
+    {"late-levels", "level-05-grate.obj", "3382d9de-fa7d-4a34-b3f7-86d47fb3099b"},
+    {"late-levels", "level-05-button.obj", "c2c2ec06-431c-4a58-b076-c365d0d3f896"},
+    {"late-levels", "level-05-water-surface.obj", "6458a8f4-bf51-4cb6-bf53-0106a26e88a3"},
+    {"late-levels", "scene-door.obj", "1cd9ca23-e240-4f2f-b255-052c36d6f59f"},
+    {"late-levels", "shadow-octopus-body.obj", "f136370f-e9e6-4c40-9950-da0c0ac0e0fe"},
 };
 
 struct ImportIdentities final
