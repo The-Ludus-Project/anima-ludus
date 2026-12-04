@@ -20,7 +20,7 @@ Double-click **Play ANIMA.command** in Finder, or run `./Play\ ANIMA.command` in
 
 Walk straight ahead from the opening spawn and look down for the flashlight on the floor. Press **E** when the title shows **Pick up flashlight**, then press **F** to turn it on or off. The beam follows the camera. The pickup stays collected and its switch state carries through both rooms until you close the walkthrough. The port places it in the opening room. The source game places it in Level 2.
 
-Open `ludus.project.json` in the native Editor to edit either World. Editor **Play** tests the selected starting World. Use the ANIMA launcher for doors, audio and the flashlight. Run the cooker and prepare the opening snapshot again after pulling the flashlight assets.
+After preparing both World snapshots, open `ludus.project.json` in the native Editor and choose **Launch** to open the ANIMA walkthrough in its own window. Use **Play saved World** to test an individual World. Rerun the cooker and prepare the snapshots after changing the World or its source assets.
 
 The game reuses the snapshot decoder and scene adapter from the matching Ludus SDK revision. The build extracts those helpers into the local build directory from the Ludus Git checkout. The walkthrough draws the fade with Ludus OverlayRenderer over the built-in Raster graph. The engine backlog tracks [game-owned screen fades in Raster Play](https://github.com/The-Ludus-Project/Ludus/issues/2829), [SDK doorway transitions](https://github.com/The-Ludus-Project/Ludus/issues/2826), [ambience in World Play](https://github.com/The-Ludus-Project/Ludus/issues/2817), and [Ogg Vorbis authoring import](https://github.com/The-Ludus-Project/Ludus/issues/2818).
 
