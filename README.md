@@ -28,7 +28,7 @@ Run `./Play\ ANIMA.command --verify-route` to replay the round trip and check do
 
 Run `./Play\ ANIMA.command --verify-flashlight` to check pickup range, held input, on/off lighting in the Raster frame, and retained state through the round trip.
 
-The cooker rebuilds the local scene catalog and object cache after a fresh checkout or when source assets change. Open **Content** and search for **Backrooms** to find the cooked material swatches. In the same workspace, filter by **Audio** to find sources and open Sound or Music cues for auditioning. Source geometry, authored audio cues and World placements are versioned. The cooked scene cache and local SDK paths are generated locally.
+The cooker rebuilds the local scene catalog and object cache after a fresh checkout or when source assets change. Open **Content** and search for **Backrooms** to find the cooked material swatches. The later level mesh sources are listed below. In the same workspace, filter by **Audio** to find sources and open Sound or Music cues for auditioning. Source geometry, authored audio cues and World placements are versioned. The cooked scene cache and local SDK paths are generated locally.
 
 ## Port scope
 
@@ -66,4 +66,26 @@ The other 34 source clips live under `content/audio` and are registered in `cont
 
 `assets/source/backrooms/backrooms-materials.obj` registers four reusable materials through Scene Cook. The carpet, wallpaper and ceiling use the original PNGs. The UVs on the swatches retain the original 2 m carpet and wallpaper repeats and approximately 1.2 m ceiling repeats. The light panel uses a warm emissive material. These swatches are separate from the Level 4 layout.
 
-`assets/source/characters/cat.glb` is the original textured, rigged model with all five animation clips. It is staged for [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390) and [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181). The playable Worlds still need the character and sound bindings, the remaining level layouts and the PS1 shaders.
+`assets/source/characters/cat.glb` is the original textured, rigged model with all five animation clips. It is staged for [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390) and [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181). The playable Worlds still need the character and sound bindings, later-level composition and the PS1 shaders.
+
+### Later-level mesh resources
+
+The OBJ files in `assets/source/late-levels` are generated from the authored Godot scenes. The project cooker registers each file with a stable scene resource ID. Godot evaluates the CSG cuts and the authored wall and step dimensions. The export bakes UVs for the room and Backrooms textures into the meshes and retains the source group names in the OBJ. Scene Cook combines groups by material. The moving Level 5 props each have a separate scene resource.
+
+| Source file | Contents and origin |
+| --- | --- |
+| `level-03-hall.obj` | Abyss hall with both doorway cuts, landing blocks and jumping platforms. Uses the Level 3 origin. |
+| `level-04-backrooms-tile.obj` | One repeating Backrooms tile with walls, slabs, door niche and 16 ceiling panels. Uses the tile origin. |
+| `level-05-shaft.obj` | Shaft, pit, ring and climbing course. Uses the Level 5 origin. |
+| `level-05-grate.obj`, `level-05-button.obj`, `level-05-water-surface.obj` | Separate assets for the moving grate, button and water surface. Source placements relative to the shaft are `(0, 0, 0)`, `(4.23, 30.8, 0)` and `(0, -1.6, 0)`, respectively, in metres. |
+| `scene-door.obj` | Shared door leaf, knob and dark backing at the door origin. The hinge pivots at `(-0.6, 0, 0)` metres. |
+| `shadow-octopus-body.obj` | Static head, mantle and eye geometry at the enemy origin. |
+
+The materials retain authored colours and image textures. Water and eyes use static material approximations. The gameplay-generated tentacles, haze, animated water, PS1 shading and post-processing, lighting behaviours, collision/triggers and later-level World placement still need Ludus authoring.
+
+To regenerate these assets, use a copy of the supplied Godot 4.7.2 project with its assets imported. From the Ludus ANIMA checkout, export to a scratch directory, inspect the result, then update `assets/source/late-levels` and rerun the project cooker.
+
+```sh
+godot --headless --path "$ANIMA_GODOT_COPY" \
+  --script "$PWD/tools/godot/export_resource_meshes.gd" -- "$PWD/out/godot-resource-export"
+```
