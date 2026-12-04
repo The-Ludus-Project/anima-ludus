@@ -38,6 +38,20 @@ add_executable(anima-cook-opening tools/cook_opening.cpp)
 target_link_libraries(anima-cook-opening PRIVATE Ludus::SceneCook Ludus::PlatformEntropy)
 ludus_apply_app_policy(anima-cook-opening)
 
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(anima_cat_source "${CMAKE_CURRENT_SOURCE_DIR}/assets/source/characters/cat.glb")
+set(anima_cat_cook_dir "${CMAKE_CURRENT_BINARY_DIR}/cat-source")
+set(anima_cat_exporter "${CMAKE_CURRENT_SOURCE_DIR}/tools/export_cat_animation.py")
+add_custom_command(
+    OUTPUT "${anima_cat_cook_dir}/cat_animation_data.hpp" "${anima_cat_cook_dir}/rig.json"
+    COMMAND "${Python3_EXECUTABLE}" "${anima_cat_exporter}" "${anima_cat_source}" "${anima_cat_cook_dir}"
+    DEPENDS "${anima_cat_source}" "${anima_cat_exporter}"
+    VERBATIM)
+add_executable(anima-cook-cat tools/cook_cat_animation.cpp "${anima_cat_cook_dir}/cat_animation_data.hpp")
+target_include_directories(anima-cook-cat PRIVATE "${anima_cat_cook_dir}")
+target_link_libraries(anima-cook-cat PRIVATE Ludus::AnimationCook Ludus::Animation Ludus::Content)
+ludus_apply_app_policy(anima-cook-cat)
+
 if(APPLE)
     include(cmake/Walkthrough.cmake)
 endif()
@@ -58,4 +72,11 @@ endif()
 if(BUILD_TESTING)
     add_test(NAME opening_ambience COMMAND $<TARGET_FILE:ANIMA> --verify-ambience "${CMAKE_CURRENT_SOURCE_DIR}/content")
     set_tests_properties(opening_ambience PROPERTIES TIMEOUT 45)
+    add_test(NAME cat_rig_metadata
+        COMMAND "${CMAKE_COMMAND}" -E compare_files
+            "${anima_cat_cook_dir}/rig.json" "${CMAKE_CURRENT_SOURCE_DIR}/content/animation/cat/rig.json")
+    add_test(NAME cat_animation_packages
+        COMMAND $<TARGET_FILE:anima-cook-cat> --verify "${CMAKE_CURRENT_SOURCE_DIR}/content/animation/cat")
+    set_tests_properties(cat_rig_metadata cat_animation_packages PROPERTIES
+        LABELS generated-source TIMEOUT 30)
 endif()
