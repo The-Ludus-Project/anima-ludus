@@ -1,0 +1,790 @@
+{
+  "version": 1,
+  "schema": "ludus.world.default.v1",
+  "entities": [
+    {
+      "id": "e20f8497-c17f-47b2-9bd3-97be5746b54a",
+      "name": "Backrooms wallpaper",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/3cfe7458-8d2b-5988-b5bc-f741ca19fa2f",
+        "mesh": "mesh/541b9bda-5b88-5a0f-8009-7e9be4031e36",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ee783c54-8480-4062-8efa-5dc4e4a7474b",
+      "name": "Backrooms carpet",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/77ab04d1-2f83-5f60-a955-c4f4c3912a2c",
+        "mesh": "mesh/ef282863-474f-5caa-9730-609217e88127",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "bbcaa365-86b9-4f5a-b717-7b51e4486b2c",
+      "name": "Backrooms ceiling",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/333761f3-dc5b-53e9-9e3d-aeb24a40ddea",
+        "mesh": "mesh/0be010b3-ff83-5f64-afd3-6103797c8ca8",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "eb916db8-de10-420e-b283-60c24cf197c9",
+      "name": "Backrooms ceiling panels",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/4483af16-b168-569a-8cee-dd38ff974a88",
+        "mesh": "mesh/2517b42e-fd4a-5a57-8da0-e2ac3c3f743c",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "946372eb-c585-44a4-8a8a-a9c08df9a70b",
+      "name": "Door to Level 3 leaf",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/9d78a0d7-c3e0-5d0d-aa17-3929c6a1f522",
+        "mesh": "mesh/2a6c9930-35f1-5fb2-953a-60eeec859ae5",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "32fdf595-947b-4f8b-a2a7-ec9c115af2d4",
+      "name": "Door to Level 3 backing",
+      "components": {},
+      "scene": {
+        "material": "material/23c7624f-8deb-5bdf-8456-2401e2fe0f2c",
+        "mesh": "mesh/eac70d78-9b67-5455-96d9-49a431f9f1b4",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "f7dc6272-aace-40a1-9c56-7e86822584a1",
+      "name": "Door to Level 3 knob",
+      "components": {},
+      "scene": {
+        "material": "material/d7ef0442-dcf9-5697-8e17-4cb70825504d",
+        "mesh": "mesh/a912f6b0-9801-53ef-a83e-59be10caf340",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "from-level-03",
+      "name": "From Level 3",
+      "components": {
+        "transform": {
+          "x": 1.5,
+          "y": 1.6,
+          "z": -1.9,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 2.6
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp01",
+      "name": "Lamp 01",
+      "components": {
+        "transform": {
+          "x": -9.0,
+          "y": 2.45,
+          "z": 9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 32,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 43
+          }
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp02",
+      "name": "Lamp 02",
+      "components": {
+        "transform": {
+          "x": -9.0,
+          "y": 2.45,
+          "z": 3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp03",
+      "name": "Lamp 03",
+      "components": {
+        "transform": {
+          "x": -9.0,
+          "y": 2.45,
+          "z": -3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp04",
+      "name": "Lamp 04",
+      "components": {
+        "transform": {
+          "x": -9.0,
+          "y": 2.45,
+          "z": -9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp05",
+      "name": "Lamp 05",
+      "components": {
+        "transform": {
+          "x": -3.0,
+          "y": 2.45,
+          "z": 9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp06",
+      "name": "Lamp 06",
+      "components": {
+        "transform": {
+          "x": -3.0,
+          "y": 2.45,
+          "z": 3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp07",
+      "name": "Lamp 07",
+      "components": {
+        "transform": {
+          "x": -3.0,
+          "y": 2.45,
+          "z": -3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp08",
+      "name": "Lamp 08",
+      "components": {
+        "transform": {
+          "x": -3.0,
+          "y": 2.45,
+          "z": -9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp09",
+      "name": "Lamp 09",
+      "components": {
+        "transform": {
+          "x": 3.0,
+          "y": 2.45,
+          "z": 9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp10",
+      "name": "Lamp 10",
+      "components": {
+        "transform": {
+          "x": 3.0,
+          "y": 2.45,
+          "z": 3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp11",
+      "name": "Lamp 11",
+      "components": {
+        "transform": {
+          "x": 3.0,
+          "y": 2.45,
+          "z": -3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp12",
+      "name": "Lamp 12",
+      "components": {
+        "transform": {
+          "x": 3.0,
+          "y": 2.45,
+          "z": -9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp13",
+      "name": "Lamp 13",
+      "components": {
+        "transform": {
+          "x": 9.0,
+          "y": 2.45,
+          "z": 9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp14",
+      "name": "Lamp 14",
+      "components": {
+        "transform": {
+          "x": 9.0,
+          "y": 2.45,
+          "z": 3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp15",
+      "name": "Lamp 15",
+      "components": {
+        "transform": {
+          "x": 9.0,
+          "y": 2.45,
+          "z": -3.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "tile-lights-lamp16",
+      "name": "Lamp 16",
+      "components": {
+        "transform": {
+          "x": 9.0,
+          "y": 2.45,
+          "z": -9.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.95,
+          "b": 0.78,
+          "intensity": 21.6,
+          "range": 6.5,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    }
+  ],
+  "scene": {
+    "version": 1,
+    "id": "ecdfcb96-24f7-4ec3-8342-dc5be4dc217e",
+    "name": "Level 4 — Backrooms",
+    "profile": "resident-reference-v1",
+    "camera": {
+      "eye": [
+        1.5,
+        1.6,
+        -1.9
+      ],
+      "target": [
+        1.5,
+        1.55,
+        -8
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 1.13446
+    },
+    "imports": [
+      "scene/e9556e43-4764-4136-9f97-4dd897be5209",
+      "scene/1cd9ca23-e240-4f2f-b255-052c36d6f59f"
+    ]
+  }
+}

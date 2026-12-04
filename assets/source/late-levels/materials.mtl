@@ -1,4 +1,4 @@
-newmtl psx_floor
+newmtl abyss_pit_floor
 Kd 1.00000000 1.00000000 1.00000000
 Pr 1
 Pm 0
@@ -20,6 +20,12 @@ newmtl Unassigned-CSG-face
 Kd 0.50000000 0.50000000 0.50000000
 Pr 1
 Pm 0
+
+newmtl psx_floor
+Kd 1.00000000 1.00000000 1.00000000
+Pr 1
+Pm 0
+map_Kd textures/floor.png
 
 newmtl bk_carpet
 Kd 1.00000000 1.00000000 1.00000000

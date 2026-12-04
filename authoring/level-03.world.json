@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "schema": "ludus.world.default.v1",
+  "entities": [
+    {
+      "id": "b8330028-e7f7-485a-99b3-8a5eff79b464",
+      "name": "Abyss walls and obstacles",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/b807ad78-1d59-5a55-b591-3962d4b06fce",
+        "mesh": "mesh/44d0970a-f617-530c-ac12-d990138945db",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "7fcf5616-550b-4451-a70f-a68734e02ad3",
+      "name": "Abyss floor",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/d5a1325a-6292-5c5d-8947-0c21fc308b7d",
+        "mesh": "mesh/f4bfde0a-2539-59a3-b672-ebd71d70c004",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ecb1b794-9fda-4667-8464-b4fdc4ec85c5",
+      "name": "Abyss ceiling",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/6b66f448-5011-555b-b6f8-d90a1862c4d1",
+        "mesh": "mesh/64eddada-a0f3-52af-b9a2-65f4c7d84a97",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "e7d5eb21-d498-4a52-81ea-852d8d42ec38",
+      "name": "Abyss cut faces",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/af97fc91-05d3-5374-a1d3-67b4f73eb01e",
+        "mesh": "mesh/655091f7-f593-5420-8d05-2cd6610dc434",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "be506555-8ba3-4c0f-90a3-66343238f40f",
+      "name": "Abyss pit floor",
+      "components": {},
+      "scene": {
+        "material": "material/adc5db2e-571f-5b57-9a5f-c7f39687c474",
+        "mesh": "mesh/2f27382d-c964-5094-be5a-6ef3fe78f7d2",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "54ce31b1-2b2e-4af0-904c-3f39d7412ee6",
+      "name": "Door to Level 2 leaf",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/9d78a0d7-c3e0-5d0d-aa17-3929c6a1f522",
+        "mesh": "mesh/2a6c9930-35f1-5fb2-953a-60eeec859ae5",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          1.1967,
+          5.957,
+          -8.65
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "9e681f7a-c5bf-4fa7-bf93-68ed9f52686f",
+      "name": "Door to Level 2 backing",
+      "components": {},
+      "scene": {
+        "material": "material/23c7624f-8deb-5bdf-8456-2401e2fe0f2c",
+        "mesh": "mesh/eac70d78-9b67-5455-96d9-49a431f9f1b4",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          1.1967,
+          5.957,
+          -8.65
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "4bd20b1f-22d8-467f-a7ca-a7bf218f621a",
+      "name": "Door to Level 2 knob",
+      "components": {},
+      "scene": {
+        "material": "material/d7ef0442-dcf9-5697-8e17-4cb70825504d",
+        "mesh": "mesh/a912f6b0-9801-53ef-a83e-59be10caf340",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          1.1967,
+          5.957,
+          -8.65
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ea1f7b39-c3ce-4807-8899-e3d440675817",
+      "name": "Door to Level 4 leaf",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/9d78a0d7-c3e0-5d0d-aa17-3929c6a1f522",
+        "mesh": "mesh/2a6c9930-35f1-5fb2-953a-60eeec859ae5",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          1.1967,
+          5.957,
+          20.6977
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "6ac991aa-3cc9-418d-8097-4601f638fb73",
+      "name": "Door to Level 4 backing",
+      "components": {},
+      "scene": {
+        "material": "material/23c7624f-8deb-5bdf-8456-2401e2fe0f2c",
+        "mesh": "mesh/eac70d78-9b67-5455-96d9-49a431f9f1b4",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          1.1967,
+          5.957,
+          20.6977
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "6c7a0e89-b6df-4f0e-b0ca-71cb3e14e4a0",
+      "name": "Door to Level 4 knob",
+      "components": {},
+      "scene": {
+        "material": "material/d7ef0442-dcf9-5697-8e17-4cb70825504d",
+        "mesh": "mesh/a912f6b0-9801-53ef-a83e-59be10caf340",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          1.1967,
+          5.957,
+          20.6977
+        ],
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "from-level-02",
+      "name": "From Level 2",
+      "components": {
+        "transform": {
+          "x": 1.1967,
+          "y": 7.577,
+          "z": -6.75,
+          "rx": 0,
+          "ry": 180,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 3.4
+        }
+      }
+    },
+    {
+      "id": "from-level-04",
+      "name": "From Level 4",
+      "components": {
+        "transform": {
+          "x": 1.1967,
+          "y": 7.577,
+          "z": 18.8,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 3.4
+        }
+      }
+    },
+    {
+      "id": "entrylight",
+      "name": "Entry Light",
+      "components": {
+        "transform": {
+          "x": 1.1967,
+          "y": 8.557,
+          "z": -6.3,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.85,
+          "b": 0.6,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": true,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 40,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "midlight",
+      "name": "Mid Light",
+      "components": {
+        "transform": {
+          "x": 1.2,
+          "y": 10.457,
+          "z": 5.5,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.6,
+          "g": 0.7,
+          "b": 0.9,
+          "intensity": 16.8,
+          "range": 9.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": true,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 8,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 31
+          }
+        }
+      }
+    },
+    {
+      "id": "farlight",
+      "name": "Far Light",
+      "components": {
+        "transform": {
+          "x": 1.2,
+          "y": 8.757,
+          "z": 18.7127,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.15,
+          "b": 0.1,
+          "intensity": 28.8,
+          "range": 8.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": true,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 22,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 32
+          }
+        }
+      }
+    }
+  ],
+  "scene": {
+    "version": 1,
+    "id": "d5109dc4-15a3-46e8-9a4e-807bcd470e12",
+    "name": "Level 3 — Abyss",
+    "profile": "resident-reference-v1",
+    "camera": {
+      "eye": [
+        1.1967,
+        7.557,
+        -6.75
+      ],
+      "target": [
+        1.7,
+        7,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 1.13446
+    },
+    "imports": [
+      "scene/04e59515-ec28-44be-a5e9-3a3b9fa65476",
+      "scene/1cd9ca23-e240-4f2f-b255-052c36d6f59f"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "start": {
+    "world": "98bd4370-d758-40a9-b139-5d8e71f99a74",
+    "spawn": "opening-spawn"
+  },
+  "worlds": [
+    {
+      "id": "98bd4370-d758-40a9-b139-5d8e71f99a74",
+      "snapshot": "opening.luplay"
+    },
+    {
+      "id": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
+      "snapshot": "level-02.luplay"
+    },
+    {
+      "id": "d5109dc4-15a3-46e8-9a4e-807bcd470e12",
+      "snapshot": "level-03.luplay"
+    },
+    {
+      "id": "ecdfcb96-24f7-4ec3-8342-dc5be4dc217e",
+      "snapshot": "level-04.luplay"
+    },
+    {
+      "id": "9ce2fda2-4fca-4c39-adba-7aeb5a949cdb",
+      "snapshot": "level-05.luplay"
+    }
+  ],
+  "doorways": [
+    {
+      "from": "98bd4370-d758-40a9-b139-5d8e71f99a74",
+      "to": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
+      "spawn": "from-level-01",
+      "position": [
+        2.5,
+        1.1,
+        -5
+      ],
+      "reach": 1.6
+    },
+    {
+      "from": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
+      "to": "98bd4370-d758-40a9-b139-5d8e71f99a74",
+      "spawn": "from-level-02",
+      "position": [
+        0,
+        1.1,
+        0
+      ],
+      "reach": 1.6
+    },
+    {
+      "from": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
+      "to": "d5109dc4-15a3-46e8-9a4e-807bcd470e12",
+      "spawn": "from-level-02",
+      "position": [
+        0,
+        1.1,
+        -16.1
+      ],
+      "reach": 1.6
+    },
+    {
+      "from": "d5109dc4-15a3-46e8-9a4e-807bcd470e12",
+      "to": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
+      "spawn": "from-level-03",
+      "position": [
+        1.1967,
+        7.057,
+        -8.65
+      ],
+      "reach": 1.6
+    },
+    {
+      "from": "d5109dc4-15a3-46e8-9a4e-807bcd470e12",
+      "to": "ecdfcb96-24f7-4ec3-8342-dc5be4dc217e",
+      "spawn": "from-level-03",
+      "position": [
+        1.1967,
+        7.057,
+        20.6977
+      ],
+      "reach": 1.6
+    },
+    {
+      "from": "ecdfcb96-24f7-4ec3-8342-dc5be4dc217e",
+      "to": "d5109dc4-15a3-46e8-9a4e-807bcd470e12",
+      "spawn": "from-level-04",
+      "position": [
+        1.5,
+        1.1,
+        0
+      ],
+      "reach": 1.6
+    }
+  ]
+}

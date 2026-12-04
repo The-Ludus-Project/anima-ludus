@@ -10,6 +10,7 @@ const EXPORTS := [
 	["level_05", "level-05-water-surface", "Water", ["Surface"]],
 	["scene_door", "scene-door", "", ["Hinge", "Void"]],
 	["enemies/shadow_octopus", "shadow-octopus-body", "", ["Body/Head", "Body/Mantle", "Body/EyeL", "Body/EyeR"]],
+	["level_02", "level-02-corridor", "", ["Corridor"]],
 ]
 
 var output_directory: String
@@ -68,6 +69,16 @@ func _export_asset(scene_name: String, asset_name: String, anchor_path: String, 
 		return false
 	var instance := scene.instantiate() as Node3D
 	_disable_gameplay(instance)
+	if scene_name == "level_03":
+		# Cook the pit surface separately so the World can leave it out of traversal collision.
+		var pit_floor := instance.get_node_or_null("Hall/PitFloor") as CSGBox3D
+		if pit_floor == null or not pit_floor.material is ShaderMaterial:
+			push_error("Expected a textured CSG pit floor at Hall/PitFloor in " + scene_name)
+			instance.free()
+			return false
+		var pit_material := pit_floor.material.duplicate() as ShaderMaterial
+		pit_material.resource_name = "abyss_pit_floor"
+		pit_floor.material = pit_material
 	root.add_child(instance)
 	# CSG baking publishes updated surfaces on the next process frame.
 	await process_frame
@@ -99,6 +110,8 @@ func _export_asset(scene_name: String, asset_name: String, anchor_path: String, 
 
 
 func _visit_meshes(node: Node, instance: Node3D, world_to_asset: Transform3D, file: FileAccess) -> bool:
+	if node is Node3D and not node.visible:
+		return true
 	if node is CSGShape3D or node is MeshInstance3D:
 		var mesh: Mesh = node.bake_static_mesh() if node is CSGShape3D else node.mesh
 		if mesh == null or mesh.get_surface_count() == 0:
@@ -194,6 +207,8 @@ func _register_material(material: Material) -> String:
 	if material is ShaderMaterial:
 		var source_name := material.resource_path.get_file()
 		name = source_name.get_slice("::", 1) if "::" in source_name else source_name.get_basename()
+		if source_name.is_empty() and not material.resource_name.is_empty():
+			name = material.resource_name
 		if _is_psx_material(material):
 			var albedo: Variant = material.get_shader_parameter("albedo")
 			base = albedo if albedo is Color else Color.WHITE
