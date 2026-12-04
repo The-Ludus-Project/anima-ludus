@@ -1,7 +1,7 @@
 # Exported from scenes/level_03.tscn in ANIMA with Godot 4.7.2.
 mtllib materials.mtl
 o Hall
-usemtl psx_floor
+usemtl abyss_pit_floor
 v -4.30000019 -30.20000076 -8.75010014
 vt -2.15000010 -14.10000038
 vn 0.00000000 0.00000000 -1.00000000

@@ -1,6 +1,6 @@
 # ANIMA on Ludus
 
-The macOS walkthrough links the opening room and Level 2's service corridor. It uses Ludus input, camera, traversal, and raster rendering. The two layouts and their lights are authored as Ludus Worlds. The project also contains the source game's full audio library, Backrooms materials and original cat rig for the rest of the port.
+The opening room and Levels 2–5 are authored as Ludus Worlds with source geometry, collision, lighting and first-person spawns. The macOS ANIMA walkthrough covers the opening room and Level 2, with door animation, fades, sound and the flashlight. Use the native World player to explore the later layouts.
 
 ## Prepare and play
 
@@ -30,6 +30,40 @@ Run `./Play\ ANIMA.command --verify-flashlight` to check pickup range, held inpu
 
 The cooker rebuilds the local scene catalog and object cache after a fresh checkout or when source assets change. Open **Content** and search for **Backrooms** to find the cooked material swatches. The later level mesh sources are listed below. In the same workspace, filter by **Audio** to find sources and open Sound or Music cues for auditioning. Source geometry, authored audio cues and World placements are versioned. The cooked scene cache and local SDK paths are generated locally.
 
+## Explore the levels
+
+Use an Editor build with authored light flicker and prepared World routes. The local preview was verified with Ludus `aebd98d64`. The SDK pin for the opening walkthrough is independent of the Editor preview.
+
+After cooking the assets, prepare the five Worlds with the same `editor` path as above. Start the route in the native player beside the Editor executable.
+
+```sh
+mkdir -p out/level-snapshots
+for world in opening level-02 level-03 level-04 level-05; do
+  "$editor" --prepare-world "$PWD" "authoring/$world.world.json" raster \
+    "$PWD/out/level-snapshots/$world.luplay" || exit 1
+done
+cp authoring/level-route.json out/level-snapshots/
+player="${editor%/*}/ludus_first_person_player"
+"$player" --world-route "$PWD/out/level-snapshots/level-route.json"
+```
+
+Press **E** in reach of a door to travel in either direction between the opening, service corridor, Abyss hall and Backrooms. These previews use the shared first-person player and immediate World swaps. Start at the top or bottom of the shaft separately while the Backrooms floor transition is pending.
+
+```sh
+"$player" "$PWD/out/level-snapshots/level-05.luplay" from-level-04
+"$player" "$PWD/out/level-snapshots/level-05.luplay" top-spawn
+```
+
+| World | Layout and arrival points |
+| --- | --- |
+| `opening` | Opening room with the walkthrough spawn and the Level 2 return. |
+| `level-02` | Source service corridor with doorway cuts, pillars and a crate. Arrivals from the opening and the Abyss. |
+| `level-03` | Abyss hall with jump platforms, two landing spawns and automatic fall recovery. |
+| `level-04` | One Backrooms tile with ceiling lights and the return to the Abyss. |
+| `level-05` | Shaft and climbing course with lower and upper entries, a closed grate, water and the top button. |
+
+Levels 3 and 5 use a first-person move speed of 3.4 m/s to account for the stock controller's shorter jump. Lamp intensities use 24 cd per source energy unit as a starting calibration. Flicker uses the native intermittent-dip controls. The later-level audio cues, cat traversal, Backrooms wrapping and chase, blackout and fall into Level 5, shaft button and grate sequence, and ending still need gameplay integration. The full shaft climb has yet to be verified with the stock controller.
+
 ## Port scope
 
 Use Ludus features that other projects can use. For each ported mechanic, show how a designer can set it up and tune it through World properties, a reusable component, or the Scripts workspace. Verify the authored behavior in Editor Play and a clean exported build. Native code can provide the reusable operations behind that workflow.
@@ -44,7 +78,7 @@ When a port needs a missing editor control, binding, or runtime operation, link 
 
 The flashlight uses two warm Ludus spotlights for the beam and hotspot. The current Raster player draws direct light from both. Moving spotlight shadows and authored pickups in shared Play are tracked in [Ludus #2831](https://github.com/The-Ludus-Project/Ludus/issues/2831) and [Ludus #2830](https://github.com/The-Ludus-Project/Ludus/issues/2830).
 
-The cat, later levels and PS1 presentation belong to subsequent slices. Follow [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390), [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181), [ledge jumping](https://github.com/The-Ludus-Project/Ludus/issues/2787), and [pixel presentation](https://github.com/The-Ludus-Project/Ludus/issues/2788) in the engine backlog.
+Cat gameplay and PS1 presentation belong to subsequent slices. Follow [character interchange](https://github.com/The-Ludus-Project/Ludus/issues/1390), [skinned rendering](https://github.com/The-Ludus-Project/Ludus/issues/1181), [ledge jumping](https://github.com/The-Ludus-Project/Ludus/issues/2787), and [pixel presentation](https://github.com/The-Ludus-Project/Ludus/issues/2788) in the engine backlog.
 
 ## Source assets
 
@@ -87,6 +121,7 @@ The OBJ files in `assets/source/late-levels` are generated from the authored God
 
 | Source file | Contents and origin |
 | --- | --- |
+| `level-02-corridor.obj` | Service corridor with the source CSG shell, pillars, crate and doorway cuts. Uses the Level 2 origin. |
 | `level-03-hall.obj` | Abyss hall with both doorway cuts, landing blocks and jumping platforms. Uses the Level 3 origin. |
 | `level-04-backrooms-tile.obj` | One repeating Backrooms tile with walls, slabs, door niche and 16 ceiling panels. Uses the tile origin. |
 | `level-05-shaft.obj` | Shaft, pit, ring and climbing course. Uses the Level 5 origin. |
@@ -94,7 +129,7 @@ The OBJ files in `assets/source/late-levels` are generated from the authored God
 | `scene-door.obj` | Shared door leaf, knob and dark backing at the door origin. The hinge pivots at `(-0.6, 0, 0)` metres. |
 | `shadow-octopus-body.obj` | Static head, mantle and eye geometry at the enemy origin. |
 
-The materials retain authored colours and image textures. Water and eyes use static material approximations. The gameplay-generated tentacles, haze, animated water, PS1 shading and post-processing, lighting behaviours, collision/triggers and later-level World placement still need Ludus authoring.
+The materials retain authored colours and image textures. Water and eyes use static material approximations. The gameplay-generated tentacles, haze, animated water, PS1 shading and post-processing still need Ludus authoring.
 
 To regenerate these assets, use a copy of the supplied Godot 4.7.2 project with its assets imported. From the Ludus ANIMA checkout, export to a scratch directory, inspect the result, then update `assets/source/late-levels` and rerun the project cooker.
 

@@ -3,14 +3,14 @@
   "schema": "ludus.world.default.v1",
   "entities": [
     {
-      "id": "39b2a44c-2ef0-4bcc-afa9-d29c4f88312e",
-      "name": "Corridor walls",
+      "id": "356ec3c9-102c-4ec0-8bd5-03529119164a",
+      "name": "Corridor walls and obstacles",
       "components": {
         "staticCollider": {}
       },
       "scene": {
-        "material": "material/c06173e4-b541-519c-9fcf-bcc8cf12ddd5",
-        "mesh": "mesh/8f8f8aa2-b57a-5737-93fa-60c36dd0f856",
+        "material": "material/e6a1a49d-3e82-5cf1-a95f-d7c120644100",
+        "mesh": "mesh/c1628d89-48b4-5190-b5b1-c5cb51a13d51",
         "parent": "",
         "basis": [
           1,
@@ -41,52 +41,90 @@
       }
     },
     {
-      "id": "1e819cd6-532d-41ea-969b-13c7c00d6ed2",
-      "name": "Corridor floor",
-      "components": {
-        "staticCollider": {}
-      },
-      "scene": {
-        "material": "material/e6696b04-94a6-557f-9556-c492d64acbf4",
-        "mesh": "mesh/2aa6dd64-2907-5ff6-b9ec-aaf8a6e0e793",
-        "parent": "",
-        "basis": [
-          1,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          1
-        ],
-        "position": [
-          0,
-          0,
-          0
-        ],
-        "rotation": [
-          0,
-          0,
-          0
-        ],
-        "scale": [
-          1,
-          1,
-          1
-        ]
-      }
-    },
-    {
-      "id": "a22df80b-c9ea-468c-aa6d-46e8eaddfd56",
+      "id": "5cffe5ef-654b-4dbf-aa09-16182c8bc782",
       "name": "Corridor ceiling",
       "components": {
         "staticCollider": {}
       },
       "scene": {
-        "material": "material/9d4979ce-df41-5e74-9d0b-b4bef8fd7469",
-        "mesh": "mesh/b88f863e-06b9-5f32-8d23-73715245460e",
+        "material": "material/0605661a-352a-552b-8099-b3762d77215a",
+        "mesh": "mesh/fbd1e559-6b36-545f-b5d4-2d0d44803798",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ccb21ea8-11ad-46a3-8ae2-3368627b1a5b",
+      "name": "Corridor floor",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/562478d0-154e-58e3-a7ca-871f63dd1f36",
+        "mesh": "mesh/398561bb-3a9a-5121-aaa9-afab2540e821",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "329b7bbb-3b31-4aed-b531-aafa6e2596a2",
+      "name": "Corridor cut faces",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/fa485929-7a05-5000-aafd-37009dc8c6f7",
+        "mesh": "mesh/26422452-82d6-5e14-9c97-2f3b223debc0",
         "parent": "",
         "basis": [
           1,
@@ -168,110 +206,6 @@
       }
     },
     {
-      "id": "north-exit",
-      "name": "North exit door",
-      "components": {
-        "transform": {
-          "x": 0,
-          "y": 1.1,
-          "z": -16,
-          "rx": 0,
-          "ry": 0,
-          "rz": 0,
-          "sx": 1.18,
-          "sy": 2.18,
-          "sz": 0.08
-        },
-        "renderable": {
-          "mesh": "mesh.cube",
-          "texture": "",
-          "visible": true,
-          "r": 0.22,
-          "g": 0.24,
-          "b": 0.26
-        },
-        "staticCollider": {}
-      }
-    },
-    {
-      "id": "first-pillar",
-      "name": "East pillar",
-      "components": {
-        "transform": {
-          "x": 1.25,
-          "y": 1.4,
-          "z": -5,
-          "rx": 0,
-          "ry": 0,
-          "rz": 0,
-          "sx": 0.5,
-          "sy": 2.8,
-          "sz": 0.5
-        },
-        "renderable": {
-          "mesh": "mesh.cube",
-          "texture": "",
-          "visible": true,
-          "r": 0.28,
-          "g": 0.27,
-          "b": 0.28
-        },
-        "staticCollider": {}
-      }
-    },
-    {
-      "id": "second-pillar",
-      "name": "West pillar",
-      "components": {
-        "transform": {
-          "x": -1.25,
-          "y": 1.4,
-          "z": -9.5,
-          "rx": 0,
-          "ry": 0,
-          "rz": 0,
-          "sx": 0.5,
-          "sy": 2.8,
-          "sz": 0.5
-        },
-        "renderable": {
-          "mesh": "mesh.cube",
-          "texture": "",
-          "visible": true,
-          "r": 0.28,
-          "g": 0.27,
-          "b": 0.28
-        },
-        "staticCollider": {}
-      }
-    },
-    {
-      "id": "crate",
-      "name": "Corridor crate",
-      "components": {
-        "transform": {
-          "x": -1,
-          "y": 0.35,
-          "z": -6.5,
-          "rx": 0,
-          "ry": 0,
-          "rz": 0,
-          "sx": 0.7,
-          "sy": 0.7,
-          "sz": 0.7
-        },
-        "renderable": {
-          "mesh": "mesh.cube",
-          "texture": "",
-          "visible": true,
-          "r": 0.28,
-          "g": 0.21,
-          "b": 0.16
-        },
-        "staticCollider": {}
-      }
-    },
-    {
       "id": "near-light",
       "name": "Near ceiling light",
       "components": {
@@ -346,12 +280,142 @@
           "speed": 2.6
         }
       }
+    },
+    {
+      "id": "9914ec66-fd72-47fb-a751-06377f1cd506",
+      "name": "Door to Level 3 leaf",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/9d78a0d7-c3e0-5d0d-aa17-3929c6a1f522",
+        "mesh": "mesh/2a6c9930-35f1-5fb2-953a-60eeec859ae5",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          -16.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "57c6d2fc-c0d1-4d9c-8e03-33ef8f4832b0",
+      "name": "Door to Level 3 backing",
+      "components": {},
+      "scene": {
+        "material": "material/23c7624f-8deb-5bdf-8456-2401e2fe0f2c",
+        "mesh": "mesh/eac70d78-9b67-5455-96d9-49a431f9f1b4",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          -16.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "7e6159c3-f2bd-47ac-8b61-81f77743f2bf",
+      "name": "Door to Level 3 knob",
+      "components": {},
+      "scene": {
+        "material": "material/d7ef0442-dcf9-5697-8e17-4cb70825504d",
+        "mesh": "mesh/a912f6b0-9801-53ef-a83e-59be10caf340",
+        "parent": "",
+        "basis": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "position": [
+          0.0,
+          0.0,
+          -16.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "from-level-03",
+      "name": "From Level 3",
+      "components": {
+        "transform": {
+          "x": 0.0,
+          "y": 1.6,
+          "z": -14.2,
+          "rx": 0,
+          "ry": 180,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 2.6
+        }
+      }
     }
   ],
   "scene": {
     "version": 1,
     "id": "4fb1492c-5d9e-4d5b-9879-41fd0193bd9b",
-    "name": "Level 2 — Service Corridor",
+    "name": "Level 2 \u2014 Service Corridor",
     "profile": "resident-reference-v1",
     "camera": {
       "eye": [
@@ -372,7 +436,8 @@
       "fov": 1.13446
     },
     "imports": [
-      "scene/c924825e-56f6-467b-b776-a46cd738e141"
+      "scene/ede7c10c-bfdd-462c-8abb-310142e4c7eb",
+      "scene/1cd9ca23-e240-4f2f-b255-052c36d6f59f"
     ]
   }
 }

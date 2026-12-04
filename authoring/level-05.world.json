@@ -1,0 +1,743 @@
+{
+  "version": 1,
+  "schema": "ludus.world.default.v1",
+  "entities": [
+    {
+      "id": "20718c32-d12c-40f9-b498-5894211629bd",
+      "name": "Shaft walls and obstacles",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/25530f7a-9515-564c-b9e8-4dbf48a5232f",
+        "mesh": "mesh/59ad7f17-78fc-5936-bc75-1db2f6d19b0e",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "928cd11f-86cd-434c-b5a9-8d375686a733",
+      "name": "Shaft floor",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/3330c29f-2687-5237-ba62-8acda24e4c48",
+        "mesh": "mesh/418a2c53-4d12-5f22-b91f-bf2230c37588",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "fe773f4d-abf9-41af-a962-eddb0b154f7f",
+      "name": "Shaft ceiling",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/ee3a8843-17a0-5e2e-86a1-7521540607aa",
+        "mesh": "mesh/5a8c68c8-15ce-56c2-9eb3-6a4f05b4715a",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "582a5bbc-8024-45cb-ae9c-fa9e487ec0c2",
+      "name": "Shaft ironwork",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/c6273518-5a53-54b1-bef6-3f29f1a5d49e",
+        "mesh": "mesh/c1eb5c75-3930-575a-bd23-627dc97eb01a",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "553a3699-24a7-43d0-9292-9066664f1ea4",
+      "name": "Shaft cut faces",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/f6542c13-487b-5626-b112-fdb8e7c4e7e3",
+        "mesh": "mesh/0c3da4fe-1792-58dd-8bf0-021bcdcff4a9",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ee48745f-7d37-4a99-b67b-074e6e1ae363",
+      "name": "Grate ironwork",
+      "components": {
+        "staticCollider": {}
+      },
+      "scene": {
+        "material": "material/d05dbf5a-3519-5d30-9993-182dc6b06285",
+        "mesh": "mesh/8753f1d2-2639-58f9-9eef-5ea6fd37011e",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "478e1eee-d4dc-45b1-8217-786cc20aab30",
+      "name": "Button ironwork",
+      "components": {},
+      "scene": {
+        "material": "material/7e0b42e2-3696-5683-915f-b7e705b8ffba",
+        "mesh": "mesh/19f96ea7-cf26-52a2-8722-519ae14fc318",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          4.23,
+          30.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "2f04d325-6915-4796-8f1f-2cc0ab363004",
+      "name": "Button cap",
+      "components": {},
+      "scene": {
+        "material": "material/e3be001e-c105-5d96-a16e-f622fbdc6c21",
+        "mesh": "mesh/2cd55299-22ed-5b57-bcda-3161872ebf2b",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          4.23,
+          30.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "3999e990-983f-443f-9de2-3a621e000aab",
+      "name": "Water surface",
+      "components": {},
+      "scene": {
+        "material": "material/3c9ee8fa-bb74-5b0d-85e9-daeab156c1d5",
+        "mesh": "mesh/7af7e127-0857-5040-8f1b-d9485ec99602",
+        "parent": "",
+        "basis": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "position": [
+          0.0,
+          -1.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "from-level-04",
+      "name": "Lower Landing",
+      "components": {
+        "transform": {
+          "x": 0.0,
+          "y": 1.62,
+          "z": 3.4,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 3.4
+        }
+      }
+    },
+    {
+      "id": "top-spawn",
+      "name": "Upper Platform",
+      "components": {
+        "transform": {
+          "x": 4.23,
+          "y": 32.42,
+          "z": 0.75,
+          "rx": 0,
+          "ry": 90,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "firstPersonPlayer": {
+          "speed": 3.4
+        }
+      }
+    },
+    {
+      "id": "water-glow",
+      "name": "Glow",
+      "components": {
+        "transform": {
+          "x": 0.0,
+          "y": -0.8,
+          "z": 0.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.4,
+          "g": 0.9,
+          "b": 1.0,
+          "intensity": 38.4,
+          "range": 6.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "topbutton-light",
+      "name": "Light",
+      "components": {
+        "transform": {
+          "x": 4.23,
+          "y": 33.2,
+          "z": 0.0,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 1.0,
+          "g": 0.45,
+          "b": 0.35,
+          "intensity": 26.4,
+          "range": 6.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false
+        }
+      }
+    },
+    {
+      "id": "light1",
+      "name": "Light 1",
+      "components": {
+        "transform": {
+          "x": -1.425,
+          "y": 4.4,
+          "z": -2.937,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 8,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 94
+          }
+        }
+      }
+    },
+    {
+      "id": "light2",
+      "name": "Light 2",
+      "components": {
+        "transform": {
+          "x": -1.375,
+          "y": 8.8,
+          "z": 2.113,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 8,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 95
+          }
+        }
+      }
+    },
+    {
+      "id": "light3",
+      "name": "Light 3",
+      "components": {
+        "transform": {
+          "x": 1.602,
+          "y": 12.9,
+          "z": -1.959,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 60,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 96
+          }
+        }
+      }
+    },
+    {
+      "id": "light4",
+      "name": "Light 4",
+      "components": {
+        "transform": {
+          "x": -3.034,
+          "y": 17.1,
+          "z": -1.152,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 8,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 97
+          }
+        }
+      }
+    },
+    {
+      "id": "light5",
+      "name": "Light 5",
+      "components": {
+        "transform": {
+          "x": 0.257,
+          "y": 21.4,
+          "z": 2.866,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 8,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 98
+          }
+        }
+      }
+    },
+    {
+      "id": "light6",
+      "name": "Light 6",
+      "components": {
+        "transform": {
+          "x": 1.908,
+          "y": 25.5,
+          "z": -2.318,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 8,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 99
+          }
+        }
+      }
+    },
+    {
+      "id": "light7",
+      "name": "Light 7",
+      "components": {
+        "transform": {
+          "x": -2.499,
+          "y": 29.7,
+          "z": 0.285,
+          "rx": 0,
+          "ry": 0,
+          "rz": 0,
+          "sx": 1,
+          "sy": 1,
+          "sz": 1
+        },
+        "light": {
+          "kind": "point",
+          "enabled": true,
+          "r": 0.7,
+          "g": 0.8,
+          "b": 1.0,
+          "intensity": 21.6,
+          "range": 7.0,
+          "innerAngle": 25,
+          "outerAngle": 30,
+          "rasterShadows": false,
+          "flicker": {
+            "enabled": true,
+            "dipsPerMinute": 60,
+            "fadeDownMilliseconds": 10,
+            "holdMilliseconds": 55,
+            "recoveryMilliseconds": 20,
+            "minimumPercent": 18,
+            "irregularityPercent": 85,
+            "seed": 100
+          }
+        }
+      }
+    }
+  ],
+  "scene": {
+    "version": 1,
+    "id": "9ce2fda2-4fca-4c39-adba-7aeb5a949cdb",
+    "name": "Level 5 — Flooded Shaft",
+    "profile": "resident-reference-v1",
+    "camera": {
+      "eye": [
+        0.0,
+        1.6,
+        3.4
+      ],
+      "target": [
+        -3.8,
+        1.9,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 1.13446
+    },
+    "imports": [
+      "scene/950ee10e-7bfa-409c-9954-1eada7625fa1",
+      "scene/3382d9de-fa7d-4a34-b3f7-86d47fb3099b",
+      "scene/c2c2ec06-431c-4a58-b076-c365d0d3f896",
+      "scene/6458a8f4-bf51-4cb6-bf53-0106a26e88a3"
+    ]
+  }
+}

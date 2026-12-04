@@ -32,6 +32,7 @@ constexpr Source SOURCES[] = {
     {"opening/props", "flashlight.obj", "1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"},
     {"opening/room", "level-02.obj", "c924825e-56f6-467b-b776-a46cd738e141"},
     {"backrooms", "backrooms-materials.obj", "69df6e23-699d-400c-b1bc-43f687903f21"},
+    {"late-levels", "level-02-corridor.obj", "ede7c10c-bfdd-462c-8abb-310142e4c7eb"},
     {"late-levels", "level-03-hall.obj", "04e59515-ec28-44be-a5e9-3a3b9fa65476"},
     {"late-levels", "level-04-backrooms-tile.obj", "e9556e43-4764-4136-9f97-4dd897be5209"},
     {"late-levels", "level-05-shaft.obj", "950ee10e-7bfa-409c-9954-1eada7625fa1"},
