@@ -6,6 +6,16 @@ The opening room and Levels 2–5 are authored as Ludus Worlds with source geome
 
 Open `ludus.project.json` in the native Editor and select any of the five Worlds in Project Explorer. The cooked catalog and objects are checked in, so a clean checkout can display them immediately. CI checks their dependencies before building the game.
 
+### Preview the north-door swing
+
+Open `authoring/opening.world.json` in the native Ludus Editor. Select
+**North exit door leaf**, open **Sequencer**, and open
+`authoring/north-door-swing.luseq.json`. Scrub from the closed pose to the 25°
+open pose at one second. The handle is parented to the leaf, whose mesh origin
+is the hinge. **Stop Preview** restores the closed World pose. This clip
+provides viewport authoring for the doorway tracked in
+[Ludus #2834](https://github.com/The-Ludus-Project/Ludus/issues/2834).
+
 ## Prepare and play
 
 Use a prepared Ludus tooling checkout, its macOS Development SDK, and the matching native Editor. From this project directory, set `LUDUS_TOOLS` and `LUDUS_SDK_PREFIX` to their absolute paths. The following uses the managed toolchain from the Ludus checkout.
