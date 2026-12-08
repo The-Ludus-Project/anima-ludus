@@ -305,7 +305,13 @@
     {
       "id": "3999e990-983f-443f-9de2-3a621e000aab",
       "name": "Water surface",
-      "components": {},
+      "components": {
+        "fluidSurface": {
+          "damping": 0.06,
+          "initialRipple": 0.03,
+          "restingDepth": 0.5
+        }
+      },
       "scene": {
         "material": "material/3c9ee8fa-bb74-5b0d-85e9-daeab156c1d5",
         "mesh": "mesh/7af7e127-0857-5040-8f1b-d9485ec99602",
