@@ -30,6 +30,7 @@ constexpr Source SOURCES[] = {
     {"opening/props", "chair.glb", "8e945f48-7971-4f49-b86b-618e8f511a6b"},
     {"opening/props", "drawer.glb", "013a7eca-7e1d-4950-8169-702cf81a63f3"},
     {"opening/props", "flashlight.obj", "1725b95f-5746-4bbc-9d5e-cca7fda7bdf6"},
+    {"opening/props", "north-door-leaf.obj", "92bd4da6-fec5-41e4-9c84-b77adf7ed504"},
     {"opening/room", "level-02.obj", "c924825e-56f6-467b-b776-a46cd738e141"},
     {"backrooms", "backrooms-materials.obj", "69df6e23-699d-400c-b1bc-43f687903f21"},
     {"late-levels", "level-02-corridor.obj", "ede7c10c-bfdd-462c-8abb-310142e4c7eb"},

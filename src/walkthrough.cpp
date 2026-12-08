@@ -51,14 +51,16 @@ struct Room final
     std::string_view DoorEntity;
     std::string_view HandleEntity;
     float64 DoorSide;
+    bool HasHingeAtMeshOrigin = false;
 };
 
 constexpr Room OPENING{"ANIMA — Opening Room",
                        "ANIMA — [E] Enter Level 2",
                        "out/opening.luplay",
-                       "north-exit",
-                       "north-exit-handle",
-                       1};
+                       "4cb35b50-88ad-4dcc-a1ec-343b77f5b650",
+                       "e5160f3a-5afa-4c69-9bc4-6100596c6ecd",
+                       1,
+                       true};
 constexpr Room CORRIDOR{"ANIMA — Level 2",
                         "ANIMA — [E] Return to Opening Room",
                         "out/level-02.luplay",
@@ -141,6 +143,27 @@ PrepareLevel(std::string_view root, const Room& room, std::string_view spawnId, 
             outLevel.Panel = {i, closed};
             outLevel.DoorWorld = closed.Translation;
             outLevel.HingeWorld = closed.Translation - closed.Columns[0] * static_cast<float32>(room.DoorSide * 0.5);
+            if (room.HasHingeAtMeshOrigin == true)
+            {
+                // The opening leaf's mesh origin is the Sequencer pivot. Interact still tests the mesh centre.
+                const renderer::MeshDescription& geometry =
+                    outLevel.Scene.Meshes[outLevel.Scene.Items[i].MeshIndex].Geometry;
+                if (geometry.Positions == nullptr || geometry.VertexCount == 0)
+                {
+                    std::fprintf(stderr, "%s: restore the north door leaf mesh and prepare the World again.\n",
+                                 room.Name);
+                    return false;
+                }
+                float32 leftMesh = geometry.Positions[0].X;
+                float32 rightMesh = leftMesh;
+                for (usize vertex = 1; vertex < geometry.VertexCount; ++vertex)
+                {
+                    leftMesh = math::Min(leftMesh, geometry.Positions[vertex].X);
+                    rightMesh = math::Max(rightMesh, geometry.Positions[vertex].X);
+                }
+                outLevel.DoorWorld = math::TransformPoint(closed, {(leftMesh + rightMesh) * 0.5F, 0, 0});
+                outLevel.HingeWorld = closed.Translation;
+            }
             hasDoor = true;
         }
         if (id == room.HandleEntity)
