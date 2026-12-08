@@ -12,9 +12,15 @@ Open `authoring/opening.world.json` in the native Ludus Editor. Select
 **North exit door leaf**, open **Sequencer**, and open
 `authoring/north-door-swing.luseq.json`. Scrub from the closed pose to the 25°
 open pose at one second. The handle is parented to the leaf, whose mesh origin
-is the hinge. **Stop Preview** restores the closed World pose. This clip
-provides viewport authoring for the doorway tracked in
-[Ludus #2834](https://github.com/The-Ludus-Project/Ludus/issues/2834).
+is the hinge. **Stop Preview** restores the closed World pose.
+
+In an Editor build with **Interact Sequence** support, choose **Play saved
+World** for the opening room and press **E** near the north door to play the
+clip. The **Interact Sequence** component on the leaf owns the clip and reach.
+The door holds its open pose for the session. Collision stays in the closed
+position until [moving door collision](https://github.com/The-Ludus-Project/Ludus/issues/3060) is available.
+Sound, fade and the World handoff are tracked with the
+[Ludus doorway work](https://github.com/The-Ludus-Project/Ludus/issues/2834).
 
 ## Prepare and play
 
