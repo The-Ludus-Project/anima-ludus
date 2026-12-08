@@ -32,7 +32,7 @@ Run `./Play\ ANIMA.command --verify-route` to replay the round trip and check do
 
 Run `./Play\ ANIMA.command --verify-flashlight` to check pickup range, held input, on/off lighting in the Raster frame, and retained state through the round trip.
 
-The checkout contains project-relative scene provenance. The current Editor needs local source paths to verify imports when it prepares a playable snapshot. The cook shown above supplies those paths and updates the local catalog. When refreshing the catalog and objects for source control, run `./out/build/macos-clang-development/anima-cook-opening "$PWD" --portable` to record project-relative source paths again.
+The checkout records project-relative scene paths. Ludus builds with Fluid Surface support can verify those sources directly during Editor Play. Earlier builds need the local cook shown above to prepare playable snapshots. When refreshing the catalog and objects for source control, run `./out/build/macos-clang-development/anima-cook-opening "$PWD" --portable` to record project-relative source paths again.
 
 Open **Content** and search for **Backrooms** to find the cooked material swatches. Filter by **Audio** to find sources and open Sound or Music cues for auditioning.
 
@@ -135,7 +135,11 @@ The OBJ files in `assets/source/late-levels` are generated from the authored God
 | `scene-door.obj` | Shared door leaf, knob and dark backing at the door origin. The hinge pivots at `(-0.6, 0, 0)` metres. |
 | `shadow-octopus-body.obj` | Static head, mantle and eye geometry at the enemy origin. |
 
-The materials retain authored colours and image textures. Water and eyes use static material approximations. The gameplay-generated tentacles, haze, animated water, PS1 shading and post-processing still need Ludus authoring.
+The materials retain authored colours and image textures. Eyes use a static material approximation. The gameplay-generated tentacles, haze, PS1 shading and post-processing still need Ludus authoring.
+
+### Level 5 pool
+
+Open `level-05` and select **Water surface**. Its **Fluid Surface** component uses a 0.5 m resting depth, a 0.03 m starting ripple and 0.06 s⁻¹ damping. Adjust these in Properties, save, and use **Play saved World** with the built-in Raster player. The stock player needs a Ludus build with Fluid Surface support. It takes the pool mesh and material from the checked-in project assets.
 
 To regenerate these assets, use a copy of the supplied Godot 4.7.2 project with its assets imported. From the Ludus ANIMA checkout, export to a scratch directory, inspect the result, then update `assets/source/late-levels` and rerun the project cooker with `--portable` to refresh the versioned assets.
 
